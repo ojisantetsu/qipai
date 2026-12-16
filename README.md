@@ -27,7 +27,7 @@
 - `index.html`、`app.js`、`style.css`：首頁和樣式
 - `chess-core.js`：西洋棋規則和電腦對手
 - `chess.js`：棋盤畫面、指導模式、動畫
-- `pieces.js`：棋子圖案（原創）
+- `pieces.js`：棋子圖案（原創，西洋棋為幾何造型，巫師棋為繪本娃娃）
 
 ## 放上 GitHub Pages
 

@@ -12,7 +12,7 @@
   ];
   function draw() {
     const on = ChessGame.saved();
-    table.innerHTML = `<button class="game main" id="goChess"><span class="obj">${PIECE_ART(2, 'classic')}${PIECE_ART(10, 'wizard')}</span><span><b>西洋棋和巫師棋</b><small>同一盤棋，一般棋子和石像棋子隨時切換</small><span class="go">${on ? '繼續上一盤' : '開始下棋'}</span></span></button>` +
+    table.innerHTML = `<button class="game main" id="goChess"><span class="obj">${PIECE_ART(2, 'classic')}${PIECE_ART(10, 'wizard')}</span><span><b>西洋棋和巫師棋</b><small>同一盤棋，幾何棋子和繪本娃娃隨時切換</small><span class="go">${on ? '繼續上一盤' : '開始下棋'}</span></span></button>` +
       rest.map(([n, o]) => `<div class="game wait"><span class="obj">${o}</span><b>${n}</b><small>還在做</small></div>`).join('');
     document.getElementById('goChess').onclick = () => { location.hash = 'chess'; };
   }

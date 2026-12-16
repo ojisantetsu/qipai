@@ -128,16 +128,20 @@ const ChessGame = (() => {
   function snd(type) {
     if (!cfg.sound) return; try {
       audio = audio || new (window.AudioContext || window.webkitAudioContext)(); const t = audio.currentTime, g = audio.createGain(); g.connect(audio.destination);
-      if (type === 'smash') { const n = audio.sampleRate * .5, bf = audio.createBuffer(1, n, audio.sampleRate), d = bf.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3); const s = audio.createBufferSource(), f = audio.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1100; s.buffer = bf; s.connect(f); f.connect(g); g.gain.value = .5; s.start(); }
-      else { const o = audio.createOscillator(); o.type = type === 'bolt' ? 'sawtooth' : 'sine'; o.frequency.setValueAtTime(type === 'bolt' ? 900 : type === 'step' ? 95 : 260, t); o.frequency.exponentialRampToValueAtTime(type === 'bolt' ? 160 : type === 'step' ? 50 : 120, t + .12); g.gain.setValueAtTime(type === 'bolt' ? .08 : .22, t); g.gain.exponentialRampToValueAtTime(.001, t + .16); o.connect(g); o.start(); o.stop(t + .17); }
+      if (type === 'chime') { g.disconnect(); [1047, 1319, 1568, 2093].forEach((q, i) => { const o = audio.createOscillator(), v = audio.createGain(), u = t + i * .07; o.frequency.value = q; v.gain.setValueAtTime(.0001, u); v.gain.exponentialRampToValueAtTime(.09, u + .015); v.gain.exponentialRampToValueAtTime(.0001, u + .55); o.connect(v); v.connect(audio.destination); o.start(u); o.stop(u + .6); }); }
+      else if (type === 'smash') { const n = audio.sampleRate * .5, bf = audio.createBuffer(1, n, audio.sampleRate), d = bf.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3); const s = audio.createBufferSource(), f = audio.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1100; s.buffer = bf; s.connect(f); f.connect(g); g.gain.value = .5; s.start(); }
+      else { const o = audio.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(type === 'bolt' ? 900 : type === 'step' ? 95 : 260, t); o.frequency.exponentialRampToValueAtTime(type === 'bolt' ? 160 : type === 'step' ? 50 : 120, t + .12); g.gain.setValueAtTime(type === 'bolt' ? .08 : .22, t); g.gain.exponentialRampToValueAtTime(.001, t + .16); o.connect(g); o.start(); o.stop(t + .17); }
     } catch { }
   }
   const run = (e, k, o) => e.animate(k, Object.assign({ fill: 'forwards', easing: 'ease-in-out' }, o)).finished.catch(() => { });
-  const SH = ['0 0,55% 0,42% 38%,0 30%', '55% 0,100% 0,100% 42%,62% 48%,42% 38%', '0 30%,42% 38%,38% 68%,0 62%', '42% 38%,62% 48%,100% 42%,100% 70%,38% 68%', '0 62%,38% 68%,50% 100%,0 100%', '38% 68%,100% 70%,100% 100%,50% 100%'];
-  function shatter(s, p) {
-    const fx = $('.fx'), [x, y] = xy(s);
-    SH.forEach((poly, i) => { const d = document.createElement('div'); d.className = 'shard'; d.innerHTML = PIECE_ART(p, cfg.skin); d.style.cssText = `left:${x * 12.5}%;top:${y * 12.5}%;clip-path:polygon(${poly})`; fx.append(d); const a = (i % 2 ? 1 : -1) * (25 + Math.random() * 60), b = -20 - Math.random() * 45; run(d, [{ transform: 'none', opacity: 1 }, { transform: `translate(${a * .6}%,${b}%) rotate(${a}deg)`, opacity: 1, offset: .4 }, { transform: `translate(${a}%,${60 + i * 8}%) rotate(${a * 3}deg)`, opacity: 0 }], { duration: 620, easing: 'ease-out' }).then(() => d.remove()); });
-    for (let i = 0; i < 7; i++) { const d = document.createElement('div'); d.className = 'dust'; d.style.cssText = `left:${x * 12.5 + 4}%;top:${y * 12.5 + 7}%`; fx.append(d); const a = i / 7 * 6.3; run(d, [{ transform: 'scale(.4)', opacity: .8 }, { transform: `translate(${Math.cos(a) * 170}%,${Math.sin(a) * 110}%) scale(1.7)`, opacity: 0 }], { duration: 560, easing: 'ease-out' }).then(() => d.remove()); }
+  function drift(s, p, v) { // 娃娃淡出，化成花瓣（白方）或星星（黑方）飄走
+    const fx = $('.fx'), [x, y] = xy(s), w = !(p & 8); snd('chime'); const at0 = tr(s);
+    run(v, [{ transform: at0, opacity: 1 }, { transform: at0 + ' translateY(-14%) scale(.9)', opacity: 0 }], { duration: 420, easing: 'ease-out' }).then(() => v.remove());
+    for (let i = 0; i < 14; i++) {
+      const d = document.createElement('div'); d.className = 'bit'; d.innerHTML = PIECE_ART.bit(w); d.style.cssText = `left:${x * 12.5 + 2 + Math.random() * 6}%;top:${y * 12.5 + 2 + Math.random() * 7}%;opacity:0`; fx.append(d);
+      const a = (Math.random() * 2 - .6) * 260, b = -(170 + Math.random() * 330), r = Math.random() * 300 - 150, z = .6 + Math.random() * .8;
+      run(d, [{ transform: `scale(${z * .4})`, opacity: 0 }, { transform: `translate(${a * .15}%,${b * .25}%) rotate(${r * .3}deg) scale(${z})`, opacity: 1, offset: .25 }, { transform: `translate(${a * .75}%,${b * .65}%) rotate(${r * .7}deg) scale(${z})`, opacity: .9, offset: .65 }, { transform: `translate(${a}%,${b}%) rotate(${r}deg) scale(${z * .7})`, opacity: 0 }], { duration: 950 + Math.random() * 500, delay: i * 18, easing: 'ease-out' }).then(() => d.remove());
+    }
   }
   async function animate(m, p, cs, cp) { // 棋盤資料已更新，這裡只處理畫面
     const f = C.from(m), t = C.to(m), e = els[f], v = cs >= 0 ? els[cs] : null; delete els[f]; if (cs >= 0) delete els[cs]; els[t] = e; e.classList.add('up');
@@ -152,16 +156,13 @@ const ChessGame = (() => {
       };
       if (ranged) {
         await run(e, [{ transform: A }, { transform: A + ' scale(1.16)' }], { duration: 220 }); snd('bolt');
-        const b = document.createElement('div'), col = p & 8 ? '#FF7A2E' : '#3FC1F0'; b.className = 'bolt'; b.style.cssText = `left:${x1 * 12.5 + 3.75}%;top:${y1 * 12.5 + 3}%;box-shadow:0 0 12px 6px ${col}`; $('.fx').append(b);
-        await run(b, [{ transform: 'translate(0,0) scale(.5)' }, { transform: `translate(${dx * 250}%,${dy * 250}%) scale(1.3)` }], { duration: 140 + len * 45, easing: 'ease-in' }); b.remove(); v.remove(); shatter(cs, cp); snd('smash'); await wait(260); await walk(x1, y1, x2, y2);
+        const b = document.createElement('div'), col = p & 8 ? '#F2D27C' : '#F5A98C'; b.className = 'bolt'; b.style.cssText = `left:${x1 * 12.5 + 3.75}%;top:${y1 * 12.5 + 3}%;box-shadow:0 0 12px 6px ${col}`; $('.fx').append(b);
+        await run(b, [{ transform: 'translate(0,0) scale(.5)' }, { transform: `translate(${dx * 250}%,${dy * 250}%) scale(1.3)` }], { duration: 140 + len * 45, easing: 'ease-in' }); b.remove(); drift(cs, cp, v); await wait(320); await walk(x1, y1, x2, y2);
       } else {
         await walk(x1, y1, nx, ny);
-        if (v) { // 後退蓄力，再往前一擊
-          const bx = nx - dx / len * .22, by = ny - dy / len * .22, sw = dx < 0 ? -1 : 1;
-          await run(e, [{ transform: T(nx, ny) }, { transform: T(bx, by, `rotate(${-18 * sw}deg) scale(1.12)`) }], { duration: 200 });
-          await run(e, [{ transform: T(bx, by, `rotate(${-18 * sw}deg) scale(1.12)`) }, { transform: T(x2 - dx / len * .3, y2 - dy / len * .3, `rotate(${20 * sw}deg) scale(1.12)`) }], { duration: 90, easing: 'ease-in' });
-          v.remove(); shatter(cs, cp); snd('smash'); run($('.board'), [{ transform: 'none' }, { transform: 'translate(3px,-2px)' }, { transform: 'translate(-3px,2px)' }, { transform: 'none' }], { duration: 170, fill: 'none' });
-          await run(e, [{ transform: T(x2 - dx / len * .3, y2 - dy / len * .3, `rotate(${20 * sw}deg) scale(1.12)`) }, { transform: B }], { duration: 260 });
+        if (v) { // 走到面前輕輕一跳，對方就飄走
+          await run(e, [{ transform: T(nx, ny) }, { transform: T(nx, ny - .2, 'scale(1.08)') }, { transform: T(nx, ny) }], { duration: 300 });
+          drift(cs, cp, v); await wait(240); await run(e, [{ transform: T(nx, ny) }, { transform: B }], { duration: 260 });
         }
       }
     }

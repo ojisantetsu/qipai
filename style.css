@@ -28,13 +28,11 @@ button.game:active .go{transform:translateY(2px)}
 .gob i{position:absolute;width:27px;height:27px;border-radius:50%;background:#1B2226;transform:translate(-50%,-50%)}.gob i.w{background:#fff}
 /* 棋子 */
 .art{display:block;width:100%;height:100%;overflow:visible;stroke-linejoin:round;stroke-linecap:round}
-.art .ln{fill:none}
 .lost .classic.b path{stroke:#FFF9ED;stroke-width:7;paint-order:stroke}
-.art.wizard{stroke-width:2.6}.art.wizard.w{stroke:#3B3A45}.art.wizard.b{stroke:#0E0C16}
 .art.wizard.b .ln{stroke:#8F89AC;stroke-width:2}.art.wizard .eye{stroke:none;fill:#2AA7D8}.art.wizard.b .eye{fill:#FF8A3C}.art.wizard .cave{fill:#1A1724}
 /* 對局畫面 */
 #chess{--lt:#EAF1EA;--dk:#5E9C8C;--bg:var(--felt);--panel:var(--felt2);background:var(--bg);min-height:100vh;min-height:100dvh;padding:env(safe-area-inset-top) 0 calc(16px + env(safe-area-inset-bottom))}
-#chess.wizard{--lt:#B9B4C6;--dk:#6B6484;--bg:#2B2740;--panel:#1D1A2E;--soft:#CBC6DE}
+#chess.wizard{--lt:#E3E5DA;--dk:#A9BDB4;--bg:#3A5A62;--panel:#284349;--soft:#D3E0DE}
 .bar{display:flex;align-items:center;gap:8px;padding:8px 12px;max-width:1080px;margin:auto}
 .bar h2{font:900 22px/1 var(--brush);margin:0;flex:1}
 .bar .ic{background:none;border:0;min-width:44px;height:44px;border-radius:10px;font-size:16px;padding:0 8px}
@@ -58,9 +56,8 @@ button.game:active .go{transform:translateY(2px)}
 .co{position:absolute;font-size:10px;line-height:1;font-weight:700;color:var(--ink);opacity:.62;pointer-events:none}.co.f{right:3px;bottom:3px}.co.r{left:3px;top:3px}
 .pcs,.fx,.arrow{position:absolute;inset:0;pointer-events:none}.arrow{width:100%;height:100%;z-index:3}
 .pc{position:absolute;width:12.5%;height:12.5%;padding:.6%;will-change:transform}.pc.up{z-index:5}
-.fx{z-index:6}.shard{position:absolute;width:12.5%;height:12.5%;padding:.6%}
+.fx{z-index:6}.bit{position:absolute;width:2.9%;height:2.9%}.bit svg{display:block;width:100%;height:100%;overflow:visible}
 .bolt{position:absolute;width:5%;height:5%;border-radius:50%;background:#fff}
-.dust{position:absolute;width:4%;height:4%;border-radius:50%;background:#D9D4E6}
 .side{padding:6px 12px 0}
 .say{background:var(--panel);border-radius:14px;padding:12px 15px;min-height:92px}
 .say p{margin:0}.say p+p{margin-top:4px;color:var(--soft);font-size:15px}.say .hd{font-weight:700;font-size:17px}
