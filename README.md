@@ -29,6 +29,8 @@
 - `chess.js`：棋盤畫面、指導模式、動畫
 - `pieces.js`：棋子圖案（原創，西洋棋為幾何造型，巫師棋為繪本娃娃）
 
+- `title.woff2`：標題字體 Kaisei Decol（SIL Open Font License 1.1），只收錄用到的字
+
 ## 放上 GitHub Pages
 
 Settings → Pages → Branch 選 `main`、資料夾選 `/ (root)` → Save。
