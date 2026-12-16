@@ -5,7 +5,7 @@
 ## 進度
 
 - [x] 西洋棋／巫師棋
-- [ ] 大盤象棋
+- [x] 大盤象棋（木頭動物棋子）
 - [ ] 拱豬（含豬羊變色，亮牌為選項）
 - [ ] 撿紅點
 - [ ] 橋牌（先不叫牌）
@@ -27,6 +27,7 @@
 - `index.html`、`app.js`、`style.css`：首頁和樣式
 - `chess-core.js`：西洋棋規則和電腦對手
 - `chess.js`：棋盤畫面、指導模式、動畫
+- `xiangqi-core.js`、`xiangqi.js`、`xiangqi.webp`：象棋的規則與電腦對手、畫面、棋子圖（原創）
 - `pieces.js`：棋子圖案（原創，西洋棋為幾何造型，巫師棋為繪本娃娃）
 
 - `title.woff2`：標題字體 Kaisei Decol（SIL Open Font License 1.1），只收錄用到的字

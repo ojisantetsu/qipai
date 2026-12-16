@@ -32,7 +32,7 @@ button.game:active .go{transform:translateY(2px)}
 .lost .classic.b path{stroke:#FFF9ED;stroke-width:7;paint-order:stroke}
 .art.wizard.b .ln{stroke:#8F89AC;stroke-width:2}.art.wizard .eye{stroke:none;fill:#2AA7D8}.art.wizard.b .eye{fill:#FF8A3C}.art.wizard .cave{fill:#1A1724}
 /* 對局畫面 */
-#chess{--lt:#EAF1EA;--dk:#5E9C8C;--bg:var(--felt);--panel:var(--felt2);background:var(--bg);min-height:100vh;min-height:100dvh;padding:env(safe-area-inset-top) 0 calc(16px + env(safe-area-inset-bottom))}
+.room{--lt:#EAF1EA;--dk:#5E9C8C;--bg:var(--felt);--panel:var(--felt2);background:var(--bg);min-height:100vh;min-height:100dvh;padding:env(safe-area-inset-top) 0 calc(16px + env(safe-area-inset-bottom))}
 #chess.wizard{--lt:#E3E5DA;--dk:#A9BDB4;--bg:#3A5A62;--panel:#284349;--soft:#D3E0DE}
 .bar{display:flex;align-items:center;gap:8px;padding:8px 12px;max-width:1080px;margin:auto}
 .bar h2{font:700 22px/1 var(--brush);margin:0;flex:1}
@@ -82,3 +82,19 @@ fieldset{border:0;padding:0;margin:14px 0 0}legend{font-weight:700;padding:0 0 5
 @media(min-width:700px){.table{grid-template-columns:repeat(3,1fr);gap:48px 20px}.game.main{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;text-align:left;padding:20px 34px}.game.main .obj{height:230px}.game.main .obj .art{width:185px;height:185px}}
 @media(min-width:900px){.play{display:grid;grid-template-columns:auto minmax(300px,380px);gap:18px;justify-content:center;align-items:start;padding-top:8px}.board{width:min(100dvh - 150px,640px)}.side{padding:40px 0 0}.say{min-height:150px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 象棋 */
+#xiangqi{--bg:#34504A;--panel:#223A35;--soft:#D2E0D8}
+.an{display:block;background:url(xiangqi.webp) 0 0/1400% 300% no-repeat}
+.game.main .an{width:150px;height:200px;margin:-34px -10px 0}
+.xb{position:relative;width:min(100vw,(100dvh - 330px)*.857,600px);min-width:min(100vw,330px);aspect-ratio:90/105;margin:auto;background:#7F9A8C;user-select:none;-webkit-user-select:none}
+.grid{position:absolute;inset:0;width:100%;height:100%}.grid line{stroke:#E9EBDD;stroke-width:.3}.grid .river{fill:#A9C3C4}.grid text{font:700 5.4px var(--brush);fill:#FAFBF2;text-anchor:middle}
+.xc{position:absolute;inset:4.762% 0 0;display:grid;grid-template:repeat(10,1fr)/repeat(9,1fr)}
+.pt{border:0;background:none;padding:0;min-width:0;min-height:0;position:relative}.pt:focus-visible{outline-offset:-3px}
+.pt::before{content:"";position:absolute;inset:0;border-radius:22%}.pt.last::before{background:#F4BC3B70}.pt.sel::before{background:#F4BC3B}.pt.chk::before{background:#E2432CB0}
+.xp{position:absolute;inset:0;pointer-events:none;isolation:isolate}
+.xq{position:absolute;width:11.1111%;height:9.5238%;will-change:transform}.xq .an{position:absolute;width:114%;left:-7%;aspect-ratio:3/4;top:-70%}
+.chip{font-style:normal;width:20px;height:20px;border-radius:50%;background:#F3E3C0;font-size:12px;line-height:20px;text-align:center;margin-left:-3px;box-shadow:0 0 0 1px #0003}.chip.r{color:#B3261A}.chip.k{color:#1B2226}
+.know.wide{grid-template-columns:92px 1fr}.pair{display:flex}.pair .an{width:50px;height:67px;margin-right:-4px}
+.log li span:nth-child(n){min-width:4.6em}
+@media(min-width:700px){.game.main .an{width:180px;height:240px;margin-top:-40px}}
+@media(min-width:900px){.xb{width:min((100dvh - 150px)*.857,600px)}}
