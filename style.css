@@ -28,8 +28,8 @@ button.game:active .go{transform:translateY(2px)}
 .gob i{position:absolute;width:27px;height:27px;border-radius:50%;background:#1B2226;transform:translate(-50%,-50%)}.gob i.w{background:#fff}
 /* 棋子 */
 .art{display:block;width:100%;height:100%;overflow:visible;stroke-linejoin:round;stroke-linecap:round}
-.art.classic.w{fill:#fff;stroke:#1C2E33;stroke-width:3.5}.art.classic.b{fill:#22343A;stroke:#0B1518;stroke-width:3}
-.art .ln{fill:none}.art.classic.b .ln{stroke:#DCE7E2}.art.classic .dot{stroke:none;fill:#1C2E33}.art.classic.b .dot{fill:#DCE7E2}
+.art .ln{fill:none}
+.lost .classic.b path{stroke:#FFF9ED;stroke-width:7;paint-order:stroke}
 .art.wizard{stroke-width:2.6}.art.wizard.w{stroke:#3B3A45}.art.wizard.b{stroke:#0E0C16}
 .art.wizard.b .ln{stroke:#8F89AC;stroke-width:2}.art.wizard .eye{stroke:none;fill:#2AA7D8}.art.wizard.b .eye{fill:#FF8A3C}.art.wizard .cave{fill:#1A1724}
 /* 對局畫面 */
