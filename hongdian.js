@@ -122,5 +122,5 @@ const HongdianGame = (() => {
     if (s && s.live && s.S) { ({ S, tot, round, head, result } = s); opening = !!s.opening; if (!('dr' in S)) { const p = (S.five || []).findIndex(x => x); S.dr = p >= 0 ? { p, by: -1 } : null; S.bl = -1; S.tail = -1; if (result) { result.pt = result.z.map(x => x - result.b); } } started = true; over = null; busy = true; draw(); if (opening) newRound(round === 1); else if (result) res(); else run(); } else { started = false; over = null; result = null; S = G.deal(2, 0); S.h = [[], []]; S.tb = []; tot = [0, 0]; busy = true; say = '<p class="hd">選好人數就發牌</p>'; draw(); say = null; ask4new(); }
   }
   function close() { if (!shown) return; shown = false; gen++; root.querySelectorAll('dialog[open]').forEach(d => d.close()); $('.fx2').innerHTML = ''; say = null; }
-  return { open, close, saved, home, again: () => ask4new() };
+  return { open, close, saved, home, face: c => face(c, false), again: () => ask4new() };
 })();
