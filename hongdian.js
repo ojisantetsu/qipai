@@ -60,7 +60,7 @@ const HongdianGame = (() => {
 
   /* ---------- 流程 ---------- */
   async function show(p, c, got, flipd) { // 吃牌時把兩張牌放大，順便秀出算式
-    if (!got.length) return; const ot = got.filter(x => x !== c), v = got.reduce((a, x) => a + V(x), 0), five = S.N === 4 && ot.length === 1 && num(c) === 5 && red(c) && red(ot[0]), d = document.createElement('div'); snd(five ? 'five' : v >= 20 ? 'big' : 'eat'); d.className = 'eat'; d.innerHTML = `<b>${p ? who(p) : '你'}${flipd ? '翻牌' : ''}吃到</b><div>${[c, ...ot].map(x => face(x, false)).join('')}</div><strong>${ot.length > 1 ? `四張 ${rk(c)} 全收` : eq(c, ot[0])}</strong><em>${five ? `雙紅五！每人給 20 分` : v ? `+${v} 分` : '0 分'}</em>`;
+    if (!got.length) return; const ot = got.filter(x => x !== c), v = got.reduce((a, x) => a + V(x), 0), five = S.N === 4 && ot.length === 1 && num(c) === 5 && red(c) && red(ot[0]), d = document.createElement('div'); snd(five ? 'five' : v >= 20 ? 'big' : 'eat'); d.className = 'eatbox'; d.innerHTML = `<b>${p ? who(p) : '你'}${flipd ? '翻牌' : ''}吃到</b><div>${[c, ...ot].map(x => face(x, false)).join('')}</div><strong>${ot.length > 1 ? `四張 ${rk(c)} 全收` : eq(c, ot[0])}</strong><em>${five ? `雙紅五！每人給 20 分` : v ? `+${v} 分` : '0 分'}</em>`;
     $('.fx2').innerHTML = ''; $('.fx2').append(d); if (!calm()) d.animate([{ transform: 'translate(-50%,-44%) scale(.7)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }], { duration: 170, easing: 'ease-out' }); await wait(five ? 1900 : cfg.guide ? 1250 : 850); if (d.isConnected && !calm()) await d.animate([{ opacity: 1 }, { opacity: 0, transform: `translate(-50%,${p ? '-110%' : '20%'}) scale(.5)` }], { duration: 200, fill: 'forwards' }).finished.catch(() => { }); d.remove();
   }
   async function doPlay(c, t) { // 出牌 → 翻牌堆；翻到能選的就停下來問
