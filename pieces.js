@@ -62,3 +62,7 @@ const doll=(k,w)=>{const c=PAL[w?'w':'b'];return `<g stroke="${c.line}" stroke-w
   const bit = w => `<svg viewBox="0 0 20 20">${w ? `<path d="M10 1C17 6 17 14 10 19C5 14 4 6 10 1z" fill="${['#E58F74', '#F2B79B', '#F7D9BE'][Math.floor(Math.random() * 3)]}"/>` : star(10, 10, 9)}</svg>`;
   return Object.assign(draw, { bit });
 })();
+
+/* 選單的「不存檔，回首頁」：按兩次才會生效，免得誤按 */
+const QUIT = b => { if (b.dataset.m !== 'quit' || b.dataset.sure) return true; b.dataset.sure = 1; b.textContent = '確定嗎？進度會消失，再按一次'; return false; };
+QUIT.btn = '<button class="plain" data-m="quit">不存檔，回首頁</button>';

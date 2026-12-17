@@ -9,7 +9,7 @@
 - [x] 拱豬（像素塔羅牌面，含豬羊變色，亮牌為選項）
 - [x] 撿紅點（二人、三人、四人）
 - [x] 橋牌（迷你橋牌，不叫牌）
-- [ ] 麻將（台北台、台東台）
+- [x] 麻將（台北台、南部台、台東台，開局時選）
 - [ ] 圍棋（從 9 路開始）
 
 ## 台東台
@@ -31,6 +31,7 @@
 - `gongzhu-core.js`、`gongzhu.js`、`gongzhu.png`、`paper.png`：拱豬的規則與電腦對手、牌桌、角色圖（原創）、牌面紙紋
 - `hongdian-core.js`、`hongdian.js`、`hongdian.png`：撿紅點的規則與電腦對手、牌桌、角色圖（原創）
 - `bridge-core.js`、`bridge.js`：橋牌的規則與電腦、牌桌
+- `mahjong-core.js`、`mahjong.js`：麻將的規則、算台與電腦、牌面與牌桌
 - `pieces.js`：棋子圖案（原創，西洋棋為幾何造型，巫師棋為繪本娃娃）
 
 - `title.woff2`：標題字體 Kaisei Decol，缺的字用 Noto Serif TC 補（都是 SIL Open Font License 1.1），只收錄用到的字
