@@ -1,10 +1,6 @@
 /* 首頁和頁面切換 */
 (() => {
-  const home = document.getElementById('home'), rooms = { chess: ChessGame, xiangqi: XiangqiGame, gongzhu: GongzhuGame, hongdian: HongdianGame, bridge: BridgeGame, mahjong: MahjongGame }, table = document.getElementById('table');
-  const card = (n, s, r) => `<span class="card${r ? ' r' : ''}">${n}<i>${s}</i></span>`;
-  const rest = [
-    ['圍棋', '<span class="gob"><i style="left:54px;top:54px"></i><i class="w" style="left:26px;top:54px"></i><i style="left:54px;top:82px"></i><i class="w" style="left:82px;top:26px"></i></span>']
-  ];
+  const home = document.getElementById('home'), rooms = { chess: ChessGame, xiangqi: XiangqiGame, gongzhu: GongzhuGame, hongdian: HongdianGame, bridge: BridgeGame, mahjong: MahjongGame, go: GoGame }, table = document.getElementById('table');
   const cards = ['gongzhu', 'hongdian', 'bridge', 'mahjong']; let fresh = false;
   function big(id, obj, name, sub) { // 有存檔時多一顆「重新開局」
     const on = rooms[id].saved(), c = cards.includes(id);
@@ -17,7 +13,7 @@
       big('hongdian', HongdianGame.home(), '撿紅點', '湊成 10 就能吃牌，二到四人都能玩') +
       big('bridge', BridgeGame.home(), '橋牌', '和夥伴一隊，不用叫牌，專心練打牌') +
       big('mahjong', MahjongGame.home(), '麻將', '台北台、南部台、台東台，開局時選') +
-      rest.map(([n, o]) => `<div class="game wait"><span class="obj">${o}</span><b>${n}</b><small>還在做</small></div>`).join('');
+      big('go', GoGame.home(), '圍棋', '從 9 路開始，附十二題入門課');
     table.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => { fresh = !!b.dataset.new; location.hash = b.dataset.go; }; });
   }
   function route() {

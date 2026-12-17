@@ -10,7 +10,7 @@
 - [x] 撿紅點（二人、三人、四人）
 - [x] 橋牌（迷你橋牌，不叫牌）
 - [x] 麻將（台北台、南部台、台東台，開局時選）
-- [ ] 圍棋（從 9 路開始）
+- [x] 圍棋（9 路、13 路，附入門課；19 路可雙人）
 
 ## 台東台
 
@@ -32,6 +32,7 @@
 - `hongdian-core.js`、`hongdian.js`、`hongdian.png`：撿紅點的規則與電腦對手、牌桌、角色圖（原創）
 - `bridge-core.js`、`bridge.js`：橋牌的規則與電腦、牌桌
 - `mahjong-core.js`、`mahjong.js`：麻將的規則、算台與電腦、牌面與牌桌
+- `go-core.js`、`go.js`、`go-lessons.js`、`go-*.webp`：圍棋的規則與電腦、畫面、入門課、圖
 - `pieces.js`、`chess.webp`、`chess-board.webp`、`chess-sky.webp`：西洋棋的棋子、棋盤和背景（原創水彩）
 
 - `title.woff2`：標題字體 Kaisei Decol，缺的字用 Noto Serif TC 補（都是 SIL Open Font License 1.1），只收錄用到的字
