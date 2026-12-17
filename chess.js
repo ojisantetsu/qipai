@@ -230,7 +230,7 @@ const ChessGame = (() => {
     const F = d.querySelector('form'), up = () => { d.querySelector('.ai').hidden = F.foe.value === 'two'; d.querySelector('.hint').textContent = LVT[+F.level.value]; d.querySelector('.gd').textContent = F.guide.value === 'true' ? '顯示走法、給提示、走錯會提醒，也能悔棋。' : '沒有提示，也不能悔棋。'; };
     F.onchange = up; up(); d.querySelector('[data-x]').onclick = () => { d.close(); if (!started) location.hash = ''; };
     F.onsubmit = e => { e.preventDefault(); Object.assign(cfg, { skin: F.skin.value, foe: F.foe.value, level: +F.level.value, color: F.color.value, guide: F.guide.value === 'true' }); me = cfg.color === 'r' ? Math.random() < .5 ? 0 : 1 : cfg.color === 'b' ? 1 : 0; if (cfg.foe === 'two') me = 0; flip = me === 1; d.close(); cancel(); moves = []; started = true; rebuild(); next(); };
-    d.showModal();
+    if (!d.open) d.showModal();
   }
   function menu() {
     const d = $('#dMenu'); d.innerHTML = `<h3>選單</h3><form>${opts('skin', '棋子', skins)}${cfg.foe === 'ai' ? opts('level', '電腦難度', lvl) : ''}${opts('sound', '聲音', [['true', '開'], ['false', '關']])}</form><button class="big" data-m="close">回到棋盤</button><button class="plain" data-m="flip">翻轉棋盤</button><button class="plain" data-m="rule">規則說明</button><button class="plain" data-m="new">開新的一盤</button>`;
@@ -265,5 +265,5 @@ const ChessGame = (() => {
     else { moves = []; started = false; over = null; cancel(); rebuild(); refresh(); ask4new(); }
   }
   function close() { if (!shown) return; shown = false; store(); cancel(); root.querySelectorAll('dialog[open]').forEach(d => d.close()); }
-  return { open, close, saved };
+  return { open, close, saved, again: () => ask4new() };
 })();

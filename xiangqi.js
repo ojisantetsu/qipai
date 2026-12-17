@@ -182,7 +182,7 @@ const XiangqiGame = (() => {
     const d = $('[data-d=new]'); d.innerHTML = `<h3>新的一盤</h3><form>${opts('foe', '對手', [['ai', '電腦'], ['two', '旁邊的人']])}<div class="ai">${opts('level', '電腦難度', lvl)}<p class="hint"></p>${opts('color', '你拿', [['r', '紅棋（先走）'], ['b', '黑棋'], ['x', '隨機']])}</div>${opts('guide', '模式', [['true', '指導'], ['false', '正常']])}<p class="hint gd"></p><button class="big">開始</button><button type="button" class="plain" data-x>取消</button></form>`;
     const F = d.querySelector('form'), up = () => { d.querySelector('.ai').hidden = F.foe.value === 'two'; d.querySelector('.hint').textContent = LVT[+F.level.value]; d.querySelector('.gd').textContent = F.guide.value === 'true' ? '顯示走法、給提示、走錯會提醒，也能悔棋。快被吃掉的動物會露出嚇到的表情。' : '沒有提示，也不能悔棋。'; };
     F.onchange = up; up(); d.querySelector('[data-x]').onclick = () => { d.close(); if (!started) location.hash = ''; };
-    F.onsubmit = e => { e.preventDefault(); Object.assign(cfg, { foe: F.foe.value, level: +F.level.value, color: F.color.value, guide: F.guide.value === 'true' }); me = cfg.color === 'x' ? Math.random() < .5 ? 0 : 1 : cfg.color === 'b' ? 1 : 0; if (cfg.foe === 'two') me = 0; flip = me === 1; d.close(); cancel(); moves = []; started = true; rebuild(); next(); }; d.showModal();
+    F.onsubmit = e => { e.preventDefault(); Object.assign(cfg, { foe: F.foe.value, level: +F.level.value, color: F.color.value, guide: F.guide.value === 'true' }); me = cfg.color === 'x' ? Math.random() < .5 ? 0 : 1 : cfg.color === 'b' ? 1 : 0; if (cfg.foe === 'two') me = 0; flip = me === 1; d.close(); cancel(); moves = []; started = true; rebuild(); next(); }; if (!d.open) d.showModal();
   }
   function menu() {
     const d = $('[data-d=menu]'); d.innerHTML = `<h3>選單</h3><form>${cfg.foe === 'ai' ? opts('level', '電腦難度', lvl) : ''}${opts('sound', '聲音', [['true', '開'], ['false', '關']])}</form><button class="big" data-m="close">回到棋盤</button><button class="plain" data-m="flip">翻轉棋盤</button><button class="plain" data-m="rule">規則說明</button><button class="plain" data-m="new">開新的一盤</button>`;
@@ -209,5 +209,5 @@ const XiangqiGame = (() => {
     if (s && s.live) { moves = s.moves; me = s.me; flip = s.flip; started = true; cancel(); rebuild(); next(); } else { moves = []; started = false; over = null; cancel(); rebuild(); refresh(); ask4new(); }
   }
   function close() { if (!shown) return; shown = false; store(); cancel(); root.querySelectorAll('dialog[open]').forEach(d => d.close()); }
-  return { open, close, saved, art };
+  return { open, close, saved, art, again: () => ask4new() };
 })();

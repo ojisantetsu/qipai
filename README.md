@@ -7,7 +7,7 @@
 - [x] 西洋棋／巫師棋
 - [x] 大盤象棋（木頭動物棋子）
 - [x] 拱豬（像素塔羅牌面，含豬羊變色，亮牌為選項）
-- [ ] 撿紅點
+- [x] 撿紅點（二人、三人、四人）
 - [ ] 橋牌（先不叫牌）
 - [ ] 麻將（台北台、台東台）
 - [ ] 圍棋（從 9 路開始）
@@ -29,9 +29,10 @@
 - `chess.js`：棋盤畫面、指導模式、動畫
 - `xiangqi-core.js`、`xiangqi.js`、`xiangqi.webp`：象棋的規則與電腦對手、畫面、棋子圖（原創）
 - `gongzhu-core.js`、`gongzhu.js`、`gongzhu.png`、`paper.png`：拱豬的規則與電腦對手、牌桌、角色圖（原創）、牌面紙紋
+- `hongdian-core.js`、`hongdian.js`、`hongdian.png`：撿紅點的規則與電腦對手、牌桌、角色圖（原創）
 - `pieces.js`：棋子圖案（原創，西洋棋為幾何造型，巫師棋為繪本娃娃）
 
-- `title.woff2`：標題字體 Kaisei Decol（SIL Open Font License 1.1），只收錄用到的字
+- `title.woff2`：標題字體 Kaisei Decol，缺的字用 Noto Serif TC 補（都是 SIL Open Font License 1.1），只收錄用到的字
 
 ## 放上 GitHub Pages
 
