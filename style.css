@@ -34,11 +34,9 @@ button.go:active{transform:translateY(2px)}
 .gob i{position:absolute;width:27px;height:27px;border-radius:50%;background:#1B2226;transform:translate(-50%,-50%)}.gob i.w{background:#fff}
 /* 棋子 */
 .art{display:block;width:100%;height:100%;overflow:visible;stroke-linejoin:round;stroke-linecap:round}
-.lost .classic.b path{stroke:#FFF9ED;stroke-width:7;paint-order:stroke}
-.art.wizard.b .ln{stroke:#8F89AC;stroke-width:2}.art.wizard .eye{stroke:none;fill:#2AA7D8}.art.wizard.b .eye{fill:#FF8A3C}.art.wizard .cave{fill:#1A1724}
 /* 對局畫面 */
 .room{--lt:#EAF1EA;--dk:#5E9C8C;--bg:var(--felt);--panel:var(--felt2);background:var(--bg);min-height:100vh;min-height:100dvh;padding:env(safe-area-inset-top) 0 calc(16px + env(safe-area-inset-bottom))}
-#chess.wizard{--lt:#E3E5DA;--dk:#A9BDB4;--bg:#3A5A62;--panel:#284349;--soft:#D3E0DE}
+#chess{--lt:#0000;--dk:#0000;--bg:#33586A;--panel:#213F4D;--soft:#D3E2E4;background:#33586A url(chess-sky.webp) center bottom/cover}#chess .cells{background:url(chess-board.webp) center/100% 100%}.dl{background:url(chess.webp) 0 0/600% 200% no-repeat}.prom .dl{height:auto;aspect-ratio:1}@media(min-width:700px){#chess{background-size:100% 100%}}
 .bar{display:flex;align-items:center;gap:8px;padding:8px 12px;max-width:1080px;margin:auto}
 .bar h2{font:700 22px/1 var(--brush);margin:0;flex:1}
 .bar .ic{background:none;border:0;min-width:44px;height:44px;border-radius:10px;font-size:16px;padding:0 8px}

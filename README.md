@@ -4,7 +4,7 @@
 
 ## 進度
 
-- [x] 西洋棋／巫師棋
+- [x] 西洋棋（水彩繪本棋子）
 - [x] 大盤象棋（木頭動物棋子）
 - [x] 拱豬（像素塔羅牌面，含豬羊變色，亮牌為選項）
 - [x] 撿紅點（二人、三人、四人）
@@ -32,7 +32,7 @@
 - `hongdian-core.js`、`hongdian.js`、`hongdian.png`：撿紅點的規則與電腦對手、牌桌、角色圖（原創）
 - `bridge-core.js`、`bridge.js`：橋牌的規則與電腦、牌桌
 - `mahjong-core.js`、`mahjong.js`：麻將的規則、算台與電腦、牌面與牌桌
-- `pieces.js`：棋子圖案（原創，西洋棋為幾何造型，巫師棋為繪本娃娃）
+- `pieces.js`、`chess.webp`、`chess-board.webp`、`chess-sky.webp`：西洋棋的棋子、棋盤和背景（原創水彩）
 
 - `title.woff2`：標題字體 Kaisei Decol，缺的字用 Noto Serif TC 補（都是 SIL Open Font License 1.1），只收錄用到的字
 

@@ -1,4 +1,4 @@
-/* 西洋棋／巫師棋的畫面、指導模式和動畫 */
+/* 西洋棋的畫面、指導模式和動畫。棋子是穿布偶裝的小孩 */
 const ChessGame = (() => {
   'use strict';
   const C = ChessCore(), KEY = 'qipai-chess';
@@ -6,7 +6,7 @@ const ChessGame = (() => {
   const LV = ['', '新手', '初級', '中級', '高級', '最強'];
   const LVT = ['', '常常走錯，適合第一次下棋', '會看一步，偶爾失誤', '不太送子，會抓你的漏洞', '想一秒左右，很少失誤', '想三秒左右，全力對付你'];
   const MOVES = ['', '往前走一格，第一步可以走兩格；吃子要斜前方一格。', '走「日」字：直走兩格再橫一格，而且可以跳過別的棋子。', '沿著斜線走，距離不限，所以永遠留在同一種顏色的格子。', '直走或橫走，距離不限。', '直、橫、斜都能走，距離不限，是最強的棋子。', '每個方向都能走一格，不能走到會被吃的地方。'];
-  let root, cfg = { foe: 'ai', color: 'w', level: 2, guide: true, skin: 'classic', sound: true }, moves = [], me = 0, flip = false, started = false;
+  let root, cfg = { foe: 'ai', color: 'w', level: 2, guide: true, sound: true }, moves = [], me = 0, flip = false, started = false;
   let sel = -1, mark = null, risks = [], say = null, busy = false, over = null, gen = 0, worker, jobs = new Map(), jid = 0, els = {}, shown = false, guard = null, audio;
   const $ = s => root.querySelector(s), wait = ms => new Promise(r => setTimeout(r, ms));
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
@@ -70,7 +70,7 @@ const ChessGame = (() => {
 
   /* ---------- 畫面 ---------- */
   function shell() {
-    root.innerHTML = `<div class="bar"><button class="ic" data-a="home">返回</button><h2></h2><div class="seg"><button data-mode="1">指導</button><button data-mode="0">正常</button></div><button class="ic" data-a="menu">選單</button></div>
+    root.innerHTML = `<div class="bar"><button class="ic" data-a="home">返回</button><h2>西洋棋</h2><div class="seg"><button data-mode="1">指導</button><button data-mode="0">正常</button></div><button class="ic" data-a="menu">選單</button></div>
     <div class="play"><div><div class="who" data-who="t"></div><div class="board"><div class="cells"></div><div class="pcs"></div><svg class="arrow" viewBox="0 0 80 80" aria-hidden="true"></svg><div class="fx"></div></div><div class="who" data-who="b"></div></div>
     <div class="side"><div class="say" aria-live="polite"></div><div class="acts"></div><details class="log"><summary>棋譜</summary><ol></ol></details></div></div>
     <dialog id="dNew"></dialog><dialog id="dMenu"></dialog><dialog id="dRule"></dialog><dialog id="dProm"></dialog>`;
@@ -93,14 +93,14 @@ const ChessGame = (() => {
   }
   const lastMove = () => { const u = moves[moves.length - 1]; return [C.sq(u), C.sq(u.slice(2))]; };
   function drawPieces() { els = {}; const box = $('.pcs'); box.innerHTML = ''; for (let s = 0; s < 120; s++) if (!(s & 0x88) && C.b[s]) addPiece(s, C.b[s]); }
-  function addPiece(s, p) { const d = document.createElement('div'); d.className = 'pc'; d.innerHTML = PIECE_ART(p, cfg.skin); d.style.transform = tr(s); $('.pcs').append(d); els[s] = d; return d; }
+  function addPiece(s, p) { const d = document.createElement('div'); d.className = 'pc'; d.innerHTML = PIECE_ART(p); d.style.transform = tr(s); $('.pcs').append(d); els[s] = d; return d; }
   function drawInfo() {
-    root.classList.toggle('wizard', cfg.skin === 'wizard'); $('.bar h2').textContent = cfg.skin === 'wizard' ? '巫師棋' : '西洋棋';
+    
     root.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(!!+b.dataset.mode === cfg.guide)));
     const have = [[0, 8, 2, 2, 2, 1], [0, 8, 2, 2, 2, 1]], pt = [0, 0], PV = [0, 1, 3, 3, 5, 9, 0];
     for (let s = 0; s < 120; s++) if (!(s & 0x88) && C.b[s]) { const p = C.b[s]; pt[p >> 3] += PV[p & 7]; if ((p & 7) < 6) have[p >> 3][p & 7]--; }
     for (const pos of ['t', 'b']) {
-      const c = (pos === 'b') === flip ? 1 : 0, e = $(`[data-who=${pos}]`), foe = c ^ 1; let l = ''; for (let k = 5; k > 0; k--) for (let i = 0; i < have[foe][k]; i++) l += PIECE_ART(k | foe << 3, cfg.skin);
+      const c = (pos === 'b') === flip ? 1 : 0, e = $(`[data-who=${pos}]`), foe = c ^ 1; let l = ''; for (let k = 5; k > 0; k--) for (let i = 0; i < have[foe][k]; i++) l += PIECE_ART(k | foe << 3);
       const nm = cfg.foe === 'two' ? SIDE[c] : c === me ? `你（${SIDE[c]}）` : `電腦 ${LV[cfg.level]}（${SIDE[c]}）`, df = pt[c] - pt[foe];
       e.className = 'who' + (!over && C.stm >> 3 === c ? ' on' : ''); e.innerHTML = `<i class="turn"></i>${nm}<span class="lost">${l}${df > 0 ? `<span>多 ${df} 分</span>` : ''}</span>`;
     }
@@ -147,7 +147,6 @@ const ChessGame = (() => {
     const f = C.from(m), t = C.to(m), e = els[f], v = cs >= 0 ? els[cs] : null; delete els[f]; if (cs >= 0) delete els[cs]; els[t] = e; e.classList.add('up');
     const A = tr(f), B = tr(t), [x1, y1] = xy(f), [x2, y2] = xy(t), dx = x2 - x1, dy = y2 - y1, len = Math.max(Math.abs(dx), Math.abs(dy)), k = p & 7, T = (x, y, s = '') => `translate(${x * 100}%,${y * 100}%) ${s}`;
     if (calm() || document.hidden) { v && v.remove(); }
-    else if (cfg.skin === 'classic') { await run(e, [{ transform: A }, { transform: B }], { duration: 170 + len * 25 }); v && v.remove(); snd(v ? 'smash' : 'put'); }
     else {
       const ranged = v && (k === 3 || k === 5), nx = v ? x2 - dx / len * .72 : x2, ny = v ? y2 - dy / len * .72 : y2;
       const walk = async (fx, fy, tx, ty) => {
@@ -176,7 +175,7 @@ const ChessGame = (() => {
     const ro = fl & C.CASTLE ? (t > f ? [t + 1, t - 1] : [t - 2, t + 1]) : null;
     await Promise.all([animate(m, p, cs, cp), ro && (async () => { const e = els[ro[0]]; delete els[ro[0]]; els[ro[1]] = e; if (!calm()) await run(e, [{ transform: tr(ro[0]) }, { transform: tr(ro[1]) }], { duration: 320 }); e.getAnimations().forEach(a => a.cancel()); e.style.transform = tr(ro[1]); })()]);
     if (g !== gen) return false;
-    if (C.promo(m)) els[t].innerHTML = PIECE_ART(C.promo(m) | p & 8, cfg.skin);
+    if (C.promo(m)) els[t].innerHTML = PIECE_ART(C.promo(m) | p & 8);
     over = endText(); busy = false; drawLog(); store(); return true;
   }
   async function playHuman(m) {
@@ -220,27 +219,27 @@ const ChessGame = (() => {
     } else { if (sel >= 0 && s !== sel) say = `<p class="hd">${P(C.b[sel])}不能走到 ${at(s)}</p><p>${C.inCheck() ? '國王正被將軍，要先解除。' : cfg.guide ? MOVES[C.b[sel] & 7] : '換一個位置試試。'}</p>`; else say = null; sel = -1; }
     refresh();
   }
-  function promote(L) { const d = $('#dProm'); d.innerHTML = `<h3>士兵升變</h3><p>選一個棋子，通常選皇后最強。</p><div class="prom">${L.map((m, i) => `<button data-p="${i}" aria-label="${N[C.promo(m)]}">${PIECE_ART(C.promo(m) | C.stm, cfg.skin)}${N[C.promo(m)]}</button>`).join('')}</div>`; d.onclick = e => { const b = e.target.closest('[data-p]'); if (b) { d.close(); playHuman(L[+b.dataset.p]); } }; d.showModal(); }
+  function promote(L) { const d = $('#dProm'); d.innerHTML = `<h3>士兵升變</h3><p>選一個棋子，通常選皇后最強。</p><div class="prom">${L.map((m, i) => `<button data-p="${i}" aria-label="${N[C.promo(m)]}">${PIECE_ART(C.promo(m) | C.stm)}${N[C.promo(m)]}</button>`).join('')}</div>`; d.onclick = e => { const b = e.target.closest('[data-p]'); if (b) { d.close(); playHuman(L[+b.dataset.p]); } }; d.showModal(); }
 
   /* ---------- 選單 ---------- */
   const opts = (n, t, l) => `<fieldset><legend>${t}</legend><div class="opts">${l.map(([v, x]) => `<label><input type="radio" name="${n}" value="${v}" ${String(cfg[n]) === String(v) ? 'checked' : ''}><span>${x}</span></label>`).join('')}</div></fieldset>`;
-  const lvl = LV.slice(1).map((x, i) => [i + 1, x]), skins = [['classic', '西洋棋'], ['wizard', '巫師棋']];
+  const lvl = LV.slice(1).map((x, i) => [i + 1, x]);
   function ask4new() {
-    const d = $('#dNew'); d.innerHTML = `<h3>新的一盤</h3><form>${opts('skin', '棋子', skins)}${opts('foe', '對手', [['ai', '電腦'], ['two', '旁邊的人']])}<div class="ai">${opts('level', '電腦難度', lvl)}<p class="hint"></p>${opts('color', '你拿', [['w', '白棋（先走）'], ['b', '黑棋'], ['r', '隨機']])}</div>${opts('guide', '模式', [['true', '指導'], ['false', '正常']])}<p class="hint gd"></p><button class="big">開始</button><button type="button" class="plain" data-x>取消</button></form>`;
+    const d = $('#dNew'); d.innerHTML = `<h3>新的一盤</h3><form>${opts('foe', '對手', [['ai', '電腦'], ['two', '旁邊的人']])}<div class="ai">${opts('level', '電腦難度', lvl)}<p class="hint"></p>${opts('color', '你拿', [['w', '白棋（先走）'], ['b', '黑棋'], ['r', '隨機']])}</div>${opts('guide', '模式', [['true', '指導'], ['false', '正常']])}<p class="hint gd"></p><button class="big">開始</button><button type="button" class="plain" data-x>取消</button></form>`;
     const F = d.querySelector('form'), up = () => { d.querySelector('.ai').hidden = F.foe.value === 'two'; d.querySelector('.hint').textContent = LVT[+F.level.value]; d.querySelector('.gd').textContent = F.guide.value === 'true' ? '顯示走法、給提示、走錯會提醒，也能悔棋。' : '沒有提示，也不能悔棋。'; };
     F.onchange = up; up(); d.querySelector('[data-x]').onclick = () => { d.close(); if (!started) location.hash = ''; };
-    F.onsubmit = e => { e.preventDefault(); Object.assign(cfg, { skin: F.skin.value, foe: F.foe.value, level: +F.level.value, color: F.color.value, guide: F.guide.value === 'true' }); me = cfg.color === 'r' ? Math.random() < .5 ? 0 : 1 : cfg.color === 'b' ? 1 : 0; if (cfg.foe === 'two') me = 0; flip = me === 1; d.close(); cancel(); moves = []; started = true; rebuild(); next(); };
+    F.onsubmit = e => { e.preventDefault(); Object.assign(cfg, { foe: F.foe.value, level: +F.level.value, color: F.color.value, guide: F.guide.value === 'true' }); me = cfg.color === 'r' ? Math.random() < .5 ? 0 : 1 : cfg.color === 'b' ? 1 : 0; if (cfg.foe === 'two') me = 0; flip = me === 1; d.close(); cancel(); moves = []; started = true; rebuild(); next(); };
     if (!d.open) d.showModal();
   }
   function menu() {
-    const d = $('#dMenu'); d.innerHTML = `<h3>選單</h3><form>${opts('skin', '棋子', skins)}${cfg.foe === 'ai' ? opts('level', '電腦難度', lvl) : ''}${opts('sound', '聲音', [['true', '開'], ['false', '關']])}</form><button class="big" data-m="close">回到棋盤</button><button class="plain" data-m="flip">翻轉棋盤</button><button class="plain" data-m="rule">規則說明</button><button class="plain" data-m="new">開新的一盤</button>${QUIT.btn}`;
-    d.querySelector('form').onchange = e => { const { name: n, value: v } = e.target; cfg[n] = n === 'level' ? +v : n === 'sound' ? v === 'true' : v; if (n === 'skin' && !document.querySelector('.pc.up')) drawPieces(); store(); drawInfo(); };
+    const d = $('#dMenu'); d.innerHTML = `<h3>選單</h3><form>${cfg.foe === 'ai' ? opts('level', '電腦難度', lvl) : ''}${opts('sound', '聲音', [['true', '開'], ['false', '關']])}</form><button class="big" data-m="close">回到棋盤</button><button class="plain" data-m="flip">翻轉棋盤</button><button class="plain" data-m="rule">規則說明</button><button class="plain" data-m="new">開新的一盤</button>${QUIT.btn}`;
+    d.querySelector('form').onchange = e => { const { name: n, value: v } = e.target; cfg[n] = n === 'level' ? +v : n === 'sound' ? v === 'true' : v; store(); drawInfo(); };
     d.onclick = e => { const b = e.target.closest('[data-m]'); if (!b || !QUIT(b)) return; d.close(); if (b.dataset.m === 'quit') { started = false; store(); location.hash = ''; return; } const a = b.dataset.m; if (a === 'flip') { flip = !flip; for (const s in els) els[s].style.transform = tr(+s); store(); drawCells(); drawInfo(); } if (a === 'rule') rules(); if (a === 'new') ask4new(); };
     d.showModal();
   }
   function rules() {
     const V = ['', '1 分', '3 分', '3 分', '5 分', '9 分', '不能被吃'], d = $('#dRule');
-    d.innerHTML = `<h3>規則</h3><p>目標是將死對方的國王：國王被攻擊，而且逃不掉、擋不住，也吃不掉攻擊它的棋子。</p><h4>棋子走法</h4><div class="know">${[6, 5, 4, 3, 2, 1].map(k => PIECE_ART(k, cfg.skin) + `<p><b>${N[k]}</b>（${V[k]}）${MOVES[k]}</p>`).join('')}</div>
+    d.innerHTML = `<h3>規則</h3><p>目標是將死對方的國王：國王被攻擊，而且逃不掉、擋不住，也吃不掉攻擊它的棋子。</p><h4>棋子走法</h4><div class="know">${[6, 5, 4, 3, 2, 1].map(k => PIECE_ART(k) + `<p><b>${N[k]}</b>（${V[k]}）${MOVES[k]}</p>`).join('')}</div>
     <h4>入堡</h4><p>國王往城堡方向走兩格，城堡跳到國王另一邊。兩個棋子都沒動過、中間沒有棋子、國王沒被將軍，經過和到達的格子也沒被攻擊，才可以入堡。</p>
     <h4>升變</h4><p>士兵走到對面底線，要換成皇后、城堡、主教或騎士。</p>
     <h4>吃過路兵</h4><p>對方士兵一次走兩格，剛好停在你的士兵旁邊時，你可以馬上斜走到它後面，把它吃掉。只有下一步有效。</p>

@@ -11,7 +11,7 @@
     return `<div class="game main"><button class="tap" data-go="${id}" tabindex="-1" aria-hidden="true"><span class="obj">${obj}</span></button><div><b>${name}</b><small>${sub}</small><div class="gos"><button class="go" data-go="${id}">${on ? c ? '繼續上一場' : '繼續上一盤' : c ? '開始打牌' : '開始下棋'}</button>${on ? `<button class="go alt" data-go="${id}" data-new="1">重新開局</button>` : ''}</div></div></div>`;
   }
   function draw() {
-    table.innerHTML = big('chess', PIECE_ART(2, 'classic') + PIECE_ART(10, 'wizard'), '西洋棋和巫師棋', '同一盤棋，幾何棋子和繪本娃娃隨時切換') +
+    table.innerHTML = big('chess', PIECE_ART(6) + PIECE_ART(13), '西洋棋', '穿布偶裝的小孩，晨光和夜雨對上了') +
       big('xiangqi', XiangqiGame.art(1) + XiangqiGame.art(9), '大盤象棋', '木頭動物上場，快被吃掉時會露出嚇到的表情') +
       big('gongzhu', GongzhuGame.home(), '拱豬', '躲豬搶羊，吃齊紅心就豬羊變色') +
       big('hongdian', HongdianGame.home(), '撿紅點', '湊成 10 就能吃牌，二到四人都能玩') +
