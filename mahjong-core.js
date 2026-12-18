@@ -80,10 +80,11 @@ function MahjongCore() {
     } return { L: best, n: tot(best) };
   }
   const dealerTai = S => S.rule === 'tt' ? 0 : S.rule === 'so' ? 2 * S.run : 1 + 2 * S.run;
-  function settle(S, p, from, T, cap) { // 算每一家的輸贏
-    const full = S.rule === 'so' && cap && T.n > cap, n = full ? cap : T.n, dt = dealerTai(S), pay = [0, 0, 0, 0], lose = from >= 0 ? [from] : [0, 1, 2, 3].filter(x => x !== p); for (const q of lose) { const a = n + (p === S.dealer || q === S.dealer ? dt : 0), v = BASE + TAI * a; pay[q] -= v; pay[p] += v; } return { p, from, L: T.L, n, raw: T.n, full, dt, pay, all: lose.map(q => ({ q, tai: n + (p === S.dealer || q === S.dealer ? dt : 0) })) };
+  function settle(S, p, from, T, cap) { // 算每一家的輸贏：牌型台＋莊家和連莊拉莊，超過滿台就以滿台計
+    const dt = dealerTai(S), pay = [0, 0, 0, 0], lose = from >= 0 ? [from] : [0, 1, 2, 3].filter(x => x !== p), all = lose.map(q => { const raw = T.n + (p === S.dealer || q === S.dealer ? dt : 0), tai = cap && raw > cap ? cap : raw; return { q, raw, tai }; });
+    for (const a of all) { const v = BASE + TAI * a.tai; pay[a.q] -= v; pay[p] += v; } return { p, from, L: T.L, n: Math.max(...all.map(a => a.tai)), raw: T.n, cap, full: all.some(a => a.tai < a.raw), dt, pay, all };
   }
-  function win(S, p, cap = 4) { // 胡牌
+  function win(S, p, cap = 8) { // 胡牌
     const self = S.phase === 'act', t = self ? S.drawn : S.last.t, fl = { kong: S.kong, rob: !self && S.last.rob, last: !left(S), heaven: self && p === S.dealer && S.go === 1 && !S.calls, earth: self && p !== S.dealer && S.go <= 4 && !S.calls && !S.d[p].length }; let from = -1; if (self) take(S, p, t); else { from = S.last.p; if (S.last.rob) { const m = S.m[from].find(x => x.k === 'j' && x.t === t); m.k = 'p'; } else { S.d[from].pop(); S.log[S.log.length - 1].got = p; } }
     const T = tally(S, p, t, self, fl); S.end = Object.assign(settle(S, p, from, T, cap), { t, self }); S.phase = 'end'; return S.end;
   }
@@ -129,7 +130,7 @@ function MahjongCore() {
   function callers(S, get) { // 依照 胡 > 碰槓 > 吃 的順序決定誰拿走。get(p) 回傳 {k,arg} 或 null
     const q = S.last.p, A = [1, 2, 3].map(i => (q + i) & 3).map(p => ({ p, w: get(p) })).filter(x => x.w); return A.find(x => x.w.k === 'hu') || A.find(x => x.w.k === 'peng' || x.w.k === 'gang') || A.find(x => x.w.k === 'chi') || null;
   }
-  function sim(o, lv, cap = 4) { // 四家電腦打完一局（測試用）
+  function sim(o, lv, cap = 8) { // 四家電腦打完一局（測試用）
     const S = start(o); let g = 0; while (S.phase !== 'end' && g++ < 900) { if (S.phase === 'draw') draw(S); else if (S.phase === 'act') { const a = act(S, lv[S.turn]); if (a.k === 'hu') win(S, S.turn, cap); else if (a.k === 'an') anGang(S, a.t); else if (a.k === 'jia') jiaGang(S, a.t); else discard(S, a.t); } else { const w = callers(S, p => want(S, p, lv[p])); if (!w) pass(S); else if (w.w.k === 'hu') win(S, w.p, cap); else claim(S, w.p, w.w.k, w.w.arg); } } return S;
   }
   return { RULE, BASE, TAI, VAL, name, su, nx, cnt, steps, useful, waits, start, left, seat, draw, own, discard, can, claim, anGang, jiaGang, pass, split, tally, dealerTai, settle, win, view, hope, ready, risk, options, act, weigh, want, callers, sim };
