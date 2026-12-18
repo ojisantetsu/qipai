@@ -54,8 +54,24 @@ function BridgeBid() {
         if (rb === id(3, 4) || rl >= 4) { add(P, 0, 40, {}, '夥伴已經決定合約'); return { L, k: 'rebid' }; }
       }
     }
-    if (side(F.p) !== side(p) && !V.my.length && !V.pb.length) { // 對方先開叫：爭叫
-      add(id(1, 4), 15, 18, {}, '15–18 點，牌型平均', bal); add(X, 16, 40, {}, '16 點以上，牌比開叫的人強，認為對方做不到', f => !Math.max(...f.len.map((n, t) => n >= 5 && f.p < 19 ? 1 : 0))); for (const t of [0, 1, 2, 3]) add(id(1, R(t)), 8, 16, { [t]: 5 }, `8–16 點，${SN[t]} 5 張以上`, f => f.len[t] === Math.max(...f.len)); for (const t of [0, 1, 2, 3]) add(id(2, R(t)), 10, 16, { [t]: 5 }, `10–16 點，${SN[t]} 5 張以上`, f => f.len[t] === Math.max(...f.len)); add(P, 0, 40, {}, '沒有適合爭叫的牌'); return { L, k: 'over' };
+    if (side(F.p) !== side(p) && !V.my.length && !V.pb.length) { // 對方先開叫：爭叫或加倍
+      if (fo === id(1, 4)) { add(X, 15, 40, {}, '15 點以上，認為對方做不到（懲罰性加倍）'); for (const t of [0, 1, 2, 3]) add(id(2, R(t)), 8, 16, { [t]: 6 }, `8–16 點，${SN[t]} 6 張以上`); add(P, 0, 40, {}, '沒有適合的叫品'); return { L, k: 'over' }; }
+      const os = fr < 4 ? S(fr) : -1, ob = new Set(V.ob.filter(x => x.b >= 0 && st(x.b) < 4).map(x => S(st(x.b)))), un = [0, 1, 2, 3].filter(t => !ob.has(t)), tk = {}; for (const t of un) tk[t] = 3;
+      add(id(1, 4), 15, 18, {}, `15–18 點，牌型平均，${os >= 0 ? SN[os] : '對方的花色'}有擋張`, f => f.bal && (os < 0 || f.len[os] >= 3));
+      add(X, 12, 40, tk, `技術性加倍：12 點以上，${[...ob].map(t => SN[t]).join('、')}很短，其他花色都有 3 張以上，請夥伴選一門`, f => [...ob].every(t => f.len[t] <= 2));
+      for (const t of [0, 1, 2, 3]) add(id(1, R(t)), 8, 16, { [t]: 5 }, `8–16 點，${SN[t]} 5 張以上`, f => f.len[t] === Math.max(...f.len)); for (const t of [0, 1, 2, 3]) add(id(2, R(t)), 10, 16, { [t]: 5 }, `10–16 點，${SN[t]} 5 張以上`, f => f.len[t] === Math.max(...f.len));
+      add(X, 17, 40, {}, '技術性加倍：17 點以上，牌很強，之後會再叫自己的花色'); add(P, 0, 40, {}, '沒有適合爭叫的牌'); return { L, k: 'over' };
+    }
+    if (V.pb.length === 1 && V.pb[0].b === X && !V.my.length && side(F.p) !== side(p)) { // 夥伴加倍後
+      if (fo === id(1, 4)) { add(P, 0, 40, {}, '夥伴懲罰性加倍，讓對方去打，看他們做不做得到'); return { L, k: 'adv' }; }
+      const ob = new Set(V.ob.filter(x => x.b >= 0 && st(x.b) < 4).map(x => S(st(x.b)))), un = [0, 1, 2, 3].filter(t => !ob.has(t)), free = A.length && A[A.length - 1].b !== P, best = f => un.slice().sort((a, b) => f.len[b] - f.len[a] || a - b)[0], s0 = state(A).last, cheap = r => s0 < 0 ? id(1, r) : lv(s0) * 5 + r - (r > st(s0) ? 5 : 0);
+      for (const t of [0, 1]) if (un.includes(t)) add(id(4, R(t)), 12, 40, { [t]: 4 }, `12 點以上，${SN[t]} 4 張以上，直接叫成局`, f => best(f) === t);
+      add(id(3, 4), 12, 40, {}, '12 點以上，對方的花色有擋張，直接叫 3NT', f => [...ob].every(t => f.len[t] >= 3));
+      for (const t of un) add(cheap(R(t)) + 5, 9, 11, { [t]: 4 }, `9–11 點，${SN[t]} 4 張以上（跳一階表示有點實力）`, f => best(f) === t);
+      add(id(1, 4), 6, 10, {}, '6–10 點，對方的花色有擋張', f => [...ob].every(t => f.len[t] >= 3) && !un.some(t => t < 2 && f.len[t] >= 4));
+      if (free) add(P, 0, 5, {}, '不到 6 點，右家已經叫了，可以不叫');
+      for (const t of un) add(cheap(R(t)), free ? 6 : 0, 8, {}, free ? `6–8 點，${SN[t]}是我最長的花色` : `0–8 點，夥伴要我選一門，選最長的${SN[t]}（點數少也一定要叫）`, f => best(f) === t); if (free) add(P, 0, 40, {}, '右家已經叫了，不必勉強叫');
+      return { L, k: 'adv' };
     }
     if (V.pb.length === 1 && !V.my.length && side(F.p) !== side(p) && V.pb[0].b >= 0 && st(V.pb[0].b) < 4) { // 夥伴爭叫後
       const r = st(V.pb[0].b), u = S(r); add(id(4, r), 13, 40, { [u]: 3 }, `13 點以上，${SN[u]} 3 張以上，叫到成局`, () => u < 2); add(lv(V.pb[0].b) * 5 + 5 + r, 8, 12, { [u]: 3 }, `8 點以上，${SN[u]} 3 張以上支持`); return { L, k: 'adv' };
