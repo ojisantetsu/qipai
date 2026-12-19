@@ -11,6 +11,7 @@
 - [x] 拱豬（像素塔羅牌面，含豬羊變色，亮牌為選項）
 - [x] 撿紅點（二人、三人、四人）
 - [x] 橋牌（迷你橋牌、校園橋牌、正式叫牌）
+- [x] 十三支（附機率小教室）
 - [x] 麻將（台北台、南部台、台東台，開局時選）
 - [x] 圍棋（9 路、13 路，附入門課；19 路可雙人）
 
@@ -33,6 +34,7 @@
 - `gongzhu-core.js`、`gongzhu.js`、`gongzhu.png`、`paper.png`：拱豬的規則與電腦對手、牌桌、角色圖（原創）、牌面紙紋
 - `hongdian-core.js`、`hongdian.js`、`hongdian.png`：撿紅點的規則與電腦對手、牌桌、角色圖（原創）
 - `bridge-core.js`、`bridge-bid.js`、`bridge-school.js`、`bridge.js`：橋牌的規則與電腦、正式叫牌、校園橋牌叫牌、牌桌
+- `shisan-core.js`、`shisan.js`：十三支的牌型、比牌、電腦排牌、牌桌和機率小教室
 - `sky-faces.js`：撲克牌遊戲共用的「天空小夥伴」角色、表情和白天／夜空背景
 - `mahjong-core.js`、`mahjong.js`：麻將的規則、算台與電腦、牌面與牌桌
 - `go-core.js`、`go.js`、`go-lessons.js`、`go-*.webp`：圍棋的規則與電腦、畫面、入門課、圖
