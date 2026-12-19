@@ -206,3 +206,4 @@ dialog table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0;te
 .opp .seat{position:relative}.seat .sky{width:40px;height:40px}.seat.s1 .sky,.seat.s3 .sky{width:44px;height:44px}.seat .bub{top:-16px}
 .auc th .sky{display:block;margin:0 auto 2px;width:42px;height:42px}.auc th{position:relative}.auc th .bub{top:-14px}.skyroom.day .auc th.on,.skyroom.day .aq{color:#A0522D}
 .title p.sub{font-size:clamp(17px,4.6vw,21px);font-weight:700;color:inherit;margin-top:12px}.title p.sub+p{margin-top:4px}
+.bbx [hidden]{display:none!important}
