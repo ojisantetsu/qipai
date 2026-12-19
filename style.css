@@ -238,3 +238,11 @@ dialog table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0;te
 /* 首頁分類 */
 .cats{display:flex;gap:8px;margin:18px auto 0;max-width:880px;padding:0 16px;flex-wrap:wrap}.cats button{flex:1;min-width:92px;min-height:46px;border:0;border-radius:23px;background:#ffffff1a;color:inherit;font-size:16px;font-weight:700}.cats button[aria-pressed=true]{background:var(--tile);color:var(--ink)}.cats small{font-weight:400;opacity:.75;margin-left:4px}
 .ssf{display:flex;justify-content:center;padding:6px 0 10px}.ssf .kd{width:74px;margin-left:-40px;transform-origin:50% 120%}.ssf .kd:first-child{margin-left:0}.ssf .kd:nth-child(1){transform:rotate(-18deg)}.ssf .kd:nth-child(2){transform:rotate(-9deg)}.ssf .kd:nth-child(3){transform:rotate(0deg)}.ssf .kd:nth-child(4){transform:rotate(9deg)}.ssf .kd:nth-child(5){transform:rotate(18deg)}@media (min-width:700px){.ssf .kd{width:96px;margin-left:-52px}}
+/* 十三支：機率小教室和牌型說明 */
+#shisan dialog .mc{width:24px;max-width:none;height:30px;font-size:12px}#shisan dialog .mc b{font-size:11px}
+.pce{display:inline-flex;gap:2px}.pt0{background:#F3EEE3;border-radius:12px;padding:8px 12px;margin:6px 0 10px}.pt0 p{margin:4px 0}
+.ptc{border-top:1px solid #0001;padding:10px 2px 8px}.pth{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.pth b{font-size:17px}
+.ptd{margin:3px 0;font-size:14px;color:#5d5868}.ptn{display:flex;flex-wrap:wrap;gap:2px 14px;margin:4px 0;font-size:15px}.ptn b{font-size:18px;color:#A0522D}
+.ptx{margin:2px 0;font-size:14px;color:#2F6F4B}.stp{margin:6px 0;padding-left:22px;font-size:14px;line-height:1.6}.stp li+li{margin-top:2px}.pq{margin:4px 0 0;font-size:15px}.pq b{font-size:17px}
+.ptc summary,.ptc>summary{cursor:pointer;font-size:14px;color:#3E6E8E;margin-top:4px}details.ptc>summary{font-size:15px;font-weight:700;color:inherit}
+.rtl>div{display:grid;grid-template-columns:56px 1fr;gap:2px 8px;align-items:center;padding:6px 0;border-bottom:1px solid #0001}.rtl small{grid-column:2;color:#5d5868;font-size:13px}

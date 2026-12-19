@@ -64,7 +64,7 @@ const ShisanGame = (() => {
   function put(i) { if (!idle() || !sel.length) return; const room = SIZE[i] - S.R[i].length; if (room <= 0) return; snap(); const m = sel.slice(0, room); S.R[i].push(...m); S.R[i].sort(G.byRank); S.hand = S.hand.filter(c => !m.includes(c)); sel = []; auto(); after(i); }
   function back(c) { if (!idle()) return; snap(); for (const r of S.R) { const k = r.indexOf(c); if (k >= 0) r.splice(k, 1); } S.hand.push(c); S.note = ''; snd('card'); store(); draw(); }
   function auto() { const open = [0, 1, 2].filter(i => S.R[i].length < SIZE[i]); if (open.length === 1 && S.hand.length === SIZE[open[0]] - S.R[open[0]].length) { S.R[open[0]].push(...S.hand); S.R[open[0]].sort(G.byRank); S.hand = []; } }
-  function after(i) { snd('card'); S.note = ''; const a = S.R[i]; if (cfg.guide) { const full = [0, 1, 2].filter(k => S.R[k].length === SIZE[k]); const k = full.includes(i) ? i : full[full.length - 1]; if (k !== undefined) { const b = S.R[k], v = G.ev(b, k), c = G.catOf(v); S.note = k ? `${POS[k]}是${G.name(v, b)}：隨便拿 5 張剛好是${TYPE[c]}的機率約 ${pct(G.COUNT[c] / G.TOTAL)}。` : `前墩是${G.name(v, b)}${c ? '，前墩只有 3 張，有對子就很不錯。' : '。前墩最大的是 A 時，常常能贏一兩家。'}`; } } store(); draw(); }
+  function after(i) { snd('card'); S.note = ''; const a = S.R[i]; if (cfg.guide) { const full = [0, 1, 2].filter(k => S.R[k].length === SIZE[k]); const k = full.includes(i) ? i : full[full.length - 1]; if (k !== undefined) { const b = S.R[k], v = G.ev(b, k), c = G.catOf(v); S.note = k ? `${POS[k]}是${G.name(v, b)}：隨便拿 5 張，平均約 ${every(G.COUNT[c])} 手才會出現 1 次${TYPE[c]}${c >= 4 ? '，很難得！' : '。'}想知道怎麼算，按「機率」。` : `前墩是${G.name(v, b)}${c ? '，前墩只有 3 張，有對子就很不錯。' : '。前墩最大的是 A 時，常常能贏一兩家。'}`; } } store(); draw(); }
   function apply(a) { snap(); S.R = a.map(x => x.slice().sort(G.byRank)); S.hand = []; sel = []; S.note = ''; snd('card'); store(); draw(); }
 
   /* ---------- 指導 ---------- */
@@ -109,16 +109,31 @@ const ShisanGame = (() => {
     const sp = cfg.special && G.special(H[0]); if (sp) S.note = `你拿到特殊牌型「${sp.name}」！不管怎麼排，都直接跟每一家算 ${sp.pt} 分。`;
     store(); draw(); }
 
-  /* ---------- 機率小教室 ---------- */
-  function lab() { const d = $('[data-d=lab]'), P = G.COUNT.map(x => x / G.TOTAL);
-    const drawLab = () => { d.innerHTML = `<h3>機率小教室</h3><p>從 52 張牌隨便拿 5 張，一共有 <b>C(52,5)＝2,598,960</b> 種拿法。越難拿到的牌型，排名就越大。</p>
-      <table class="lab"><tr><th>牌型</th><th>組數</th><th>機率</th>${labT ? `<th>實驗 ${labT.toLocaleString()} 手</th>` : ''}</tr>${[8, 7, 6, 5, 4, 3, 2, 1, 0].map(i => `<tr><th>${TYPE[i]}</th><td>${G.COUNT[i].toLocaleString()}</td><td>${pct(P[i])}<i class="lbar" style="--w:${Math.max(1, Math.sqrt(P[i]) * 100)}%"></i></td>${labT ? `<td>${labN[i].toLocaleString()}（${pct(labN[i] / labT)}）</td>` : ''}</tr>`).join('')}</table>
+  /* ---------- 機率小教室：用國中的乘法原理算，顯示「平均幾手出現一次」 ---------- */
+  const EX = ['A♦ K♣ Q♥ 10♦ 3♣', '6♠ 6♣ A♣ K♣ 3♣', '5♠ 5♥ 6♠ 6♥ 9♣', '6♠ 6♥ 6♣ K♣ 3♣', '10♥ J♣ Q♥ K♥ A♥', 'A♦ J♦ 10♦ 3♦ 2♦', '6♠ 6♥ 6♣ K♣ K♥', '2♠ 2♥ 2♣ 2♦ 9♣', '10♥ J♥ Q♥ K♥ A♥'];
+  const TIP = ['五張都不同點數，也湊不成順子、同花', '一個對子＋三張不同的單張', '兩個對子＋一張單張', '三張同點數＋兩張不同的單張', '五張連號、花色不全相同', '五張同花色、不連號', '三條＋一對', '四張同點數＋一張', '同花色又連號'];
+  const STEP = [
+    ['用全部減掉上面八種最快：', '40＋624＋3,744＋5,108＋10,200＋54,912＋123,552＋1,098,240＝1,296,420', '2,598,960 − 1,296,420 ＝ 1,302,540'],
+    ['對子的點數有 13 種；這個點數有 4 張，選 2 張：4×3÷2＝6 種（兩張不分先後，所以 ÷2）', '另外三張要三個不同點數：從剩下 12 個點數選 3 個，12×11×10÷6＝220（3 個排順序有 3×2×1＝6 種，所以 ÷6）', '三張單張各有 4 種花色：4×4×4＝64', '13 × 6 × 220 × 64 ＝ 1,098,240'],
+    ['兩個對子的點數：13×12÷2＝78 種（不分哪個先選）', '每個對子都是 4 張選 2 張，各 6 種：6×6＝36', '最後一張不能跟兩個對子同點數：52 − 8 ＝ 44 張', '78 × 36 × 44 ＝ 123,552'],
+    ['三條的點數 13 種；4 張選 3 張＝挑 1 張不要，4 種', '另外兩張要不同點數：剩下 12 個點數選 2 個，12×11÷2＝66；花色各 4 種，4×4＝16', '13 × 4 × 66 × 16 ＝ 54,912'],
+    ['連號的點數有 10 種：A2345、23456……10JQKA', '每一張都可以是 4 種花色：4×4×4×4×4＝1,024', '10 × 1,024 ＝ 10,240，其中 40 種是同花順要扣掉：10,240 − 40 ＝ 10,200'],
+    ['選一種花色 4 種；這個花色 13 張選 5 張：13×12×11×10×9÷120＝1,287（5 張排順序有 120 種，所以 ÷120）', '4 × 1,287 ＝ 5,148，其中 40 種是同花順要扣掉', '5,148 − 40 ＝ 5,108'],
+    ['三條的點數 13 種；4 張選 3 張，4 種', '對子的點數剩 12 種；4 張選 2 張，6 種', '13 × 4 × 12 × 6 ＝ 3,744'],
+    ['四張同點數有 13 種，這 4 張全部要拿', '第五張從剩下的 48 張任選', '13 × 48 ＝ 624'],
+    ['連號的點數有 10 種（A2345 到 10JQKA）', '每一種都要 5 張同花色，花色有 4 種', '10 × 4 ＝ 40，其中 10JQKA 的 4 種就是同花大順']];
+  const gcd = (a, b) => b ? gcd(b, a % b) : a, nf = n => n.toLocaleString(), frac = n => { const g = gcd(n, G.TOTAL); return `${nf(n / g)}/${nf(G.TOTAL / g)}`; };
+  const every = n => { const x = G.TOTAL / n; return x < 10 ? (Math.round(x * 10) / 10) : Math.round(x).toLocaleString(); };
+  const chips = t => t.split(' ').map(x => { const su = x.slice(-1); return `<i class="mc ${su === '♥' || su === '♦' ? 'r' : ''}">${x.slice(0, -1)}<b>${su}</b></i>`; }).join('');
+  function lab() { const d = $('[data-d=lab]');
+    const drawLab = () => { d.innerHTML = `<h3>機率小教室</h3>
+      <div class="pt0"><p>從一副 52 張的牌隨便拿 5 張，一共有幾種拿法？</p><ol class="stp"><li>一張一張拿：第 1 張有 52 種，第 2 張 51 種……所以有 52×51×50×49×48 種。</li><li>同樣 5 張換個順序還是同一手牌，5 張排順序有 5×4×3×2×1＝120 種，所以要 ÷120。</li><li>52×51×50×49×48 ÷ 120 ＝ <b>2,598,960</b> 種</li></ol><p>每一種拿法機會一樣，所以<b>機率 ＝ 這種牌型的組數 ÷ 2,598,960</b>。越難拿到的牌型，排名就越大。</p></div>
+      ${[8, 7, 6, 5, 4, 3, 2, 1, 0].map(i => `<div class="ptc"><div class="pth"><b>${TYPE[i]}</b><span class="pce">${chips(EX[i])}</span></div><p class="ptd">${TIP[i]}</p><p class="ptn"><span>${nf(G.COUNT[i])} 種</span><span>平均約 <b>${every(G.COUNT[i])}</b> 手出現 1 次</span></p>${labT ? `<p class="ptx">實驗：出現 <b>${nf(labN[i])}</b> 次${labN[i] ? `（每 ${(labT / labN[i] < 10 ? Math.round(labT / labN[i] * 10) / 10 : Math.round(labT / labN[i])).toLocaleString()} 手 1 次）` : ''}</p>` : ''}<details><summary>怎麼算</summary><ol class="stp">${STEP[i].map(x => `<li>${x}</li>`).join('')}</ol><p class="pq">機率 ＝ ${nf(G.COUNT[i])} ÷ 2,598,960 ＝ <b>${frac(G.COUNT[i])}</b></p></details></div>`).join('')}
       <div class="row"><button data-l="1000">洗 1,000 手</button><button data-l="10000">洗 10,000 手</button>${labT ? '<button class="q" data-l="0">清除</button>' : ''}</div>
-      <p class="hint">實驗的次數越多，算出來的比例就越接近理論的機率。同花順大約 65,000 手才出現一次，所以要洗很多手才看得到。</p>
-      <details><summary>每一種是怎麼算的</summary>${[8, 7, 6, 5, 4, 3, 2, 1, 0].map(i => `<p><b>${TYPE[i]}</b>：${G.WHY[i]}。</p>`).join('')}</details>
-      <details><summary>13 張可以排成幾種三墩？</summary><p>先從 13 張選 5 張當後墩：C(13,5)＝1,287 種；再從剩下 8 張選 5 張當中墩：C(8,5)＝56 種；最後 3 張就是前墩。所以一共 1,287 × 56 ＝ <b>72,072</b> 種排法，其中有不少會倒水。電腦每一副都把這 72,072 種全部算過一遍。</p></details>
+      <p class="hint">實驗洗得越多次，「每幾手出現 1 次」就越接近上面算出來的數字。同花順要 6 萬多手才會出現一次，洗少少幾千手常常一次都看不到。</p>
+      <details class="ptc"><summary>13 張可以排成幾種三墩？</summary><ol class="stp"><li>後墩：13 張選 5 張，13×12×11×10×9 ÷ 120 ＝ 1,287 種</li><li>中墩：剩下 8 張選 5 張，8×7×6×5×4 ÷ 120 ＝ 56 種</li><li>前墩：剩下的 3 張，只有 1 種</li><li>1,287 × 56 ＝ <b>72,072</b> 種，其中有不少會倒水。電腦每一副都把這 72,072 種全部算過。</li></ol></details>
       <button class="big" data-l="x">關閉</button>`; };
-    d.onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; const v = b.dataset.l; if (v === 'x') { d.close(); return; } if (v === '0') { labN = new Array(9).fill(0); labT = 0; } else { const n = +v, c = G.lab(n); c.forEach((x, i) => labN[i] += x); labT += n; snd('flip'); } drawLab(); };
+    d.onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; const v = b.dataset.l; if (v === 'x') { d.close(); return; } if (v === '0') { labN = new Array(9).fill(0); labT = 0; } else { const n = +v, c = G.lab(n); c.forEach((x, i) => labN[i] += x); labT += n; snd('flip'); } const y = d.scrollTop; drawLab(); d.scrollTop = y; };
     drawLab(); d.showModal(); d.scrollTop = 0; }
 
   /* ---------- 對話框 ---------- */
@@ -133,8 +148,7 @@ const ShisanGame = (() => {
   function menu() { const d = $('[data-d=menu]'); d.innerHTML = `<h3>選單</h3><form>${opts('level', '電腦難度（下一副開始）', lvl)}${opts('sound', '聲音', [['true', '開'], ['false', '關']])}${SKY.menu()}</form><button class="big" data-m="close">回到牌桌</button><button class="plain" data-m="lab">機率小教室</button><button class="plain" data-m="rule">規則說明</button><button class="plain" data-m="new">開新的一場</button>${QUIT.btn}`; d.querySelector('form').onchange = e => { const { name: n, value: v } = e.target; if (n === 'sky') return SKY.setPref(v, root); cfg[n] = n === 'level' ? +v : v === 'true'; store(); }; d.onclick = e => { const b = e.target.closest('[data-m]'); if (!b || !QUIT(b)) return; d.close(); const m = b.dataset.m; if (m === 'quit') { started = false; store(); location.hash = ''; return; } if (m === 'rule') rules(); if (m === 'lab') lab(); if (m === 'new') ask4new(); }; d.showModal(); }
   function rules() { const d = $('[data-d=rule]'); d.innerHTML = `<h3>十三支規則</h3>
     <p>四個人各拿 13 張，自己排成三墩：<b>前墩 3 張、中墩 5 張、後墩 5 張</b>。排好後一起亮牌，每一墩跟另外三家各比一次。</p>
-    <h4>牌型大小（由大到小）</h4><ol class="tl"><li><b>同花順</b>：同花色又連號，10JQKA 叫同花大順</li><li><b>鐵支</b>：四張一樣的點數</li><li><b>葫蘆</b>：三條加一對</li><li><b>同花</b>：五張同花色</li><li><b>順子</b>：五張連號，A2345 最小、10JQKA 最大</li><li><b>三條</b>：三張一樣的點數</li><li><b>兩對</b></li><li><b>對子</b></li><li><b>散牌</b>：比最大的那張</li></ol>
-    <p>前墩只有 3 張，只會有三條、對子或散牌。牌型一樣時先比主要的點數（例如對子比對子的大小），再比剩下的牌；完全一樣就平手，花色不分大小。</p>
+    <h4>牌型大小（由大到小）</h4><div class="rtl">${[8, 7, 6, 5, 4, 3, 2, 1, 0].map(i => `<div><b>${TYPE[i]}</b><span class="pce">${chips(EX[i])}</span><small>${TIP[i]}</small></div>`).join('')}</div><p><b>順子、同花順的大小</b>：10JQKA 最大，A2345 第二大，接著 KQJ109、QJ1098……最小的是 23456。10JQKA 同花色叫同花大順。</p><p>前墩只有 3 張，只會有三條、對子或散牌。牌型一樣時先比主要的點數（例如對子比對子的大小），再比剩下的牌；完全一樣就平手，花色不分大小。</p>
     <h4>倒水</h4><p>一定要<b>後墩 ≥ 中墩 ≥ 前墩</b>，不然就是倒水，三墩都算輸給每一家。</p>
     <h4>計分</h4><p>每一墩跟每一家比：贏 +1、輸 −1、平手 0。跟同一家三墩全贏叫<b>打槍</b>，那一家的分數加倍（＋6）。打完說好的副數，累計分數最高的人獲勝。</p>
     <h4>特殊牌型（選項）</h4><p>開局時選「算」才有：<b>一條龍</b>（2 到 A 各一張）直接跟每家拿 13 分；<b>六對半</b>（六個對子加一張）跟每家拿 3 分。各地家規不一樣，玩之前先講好。</p>
