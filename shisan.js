@@ -37,7 +37,7 @@ const ShisanGame = (() => {
   function mine() {
     if (!S) { $('.smine').innerHTML = ''; return; }
     const show = S.ph !== 'arr', R = S.res, bad = S.R.every((a, i) => a.length === SIZE[i]) && G.foul(S.R);
-    $('.smine').innerHTML = [2, 1, 0].map(i => { const a = S.R[i], full = a.length === SIZE[i], can = idle() && sel.length && !full;
+    $('.smine').innerHTML = [0, 1, 2].map(i => { const a = S.R[i], full = a.length === SIZE[i], can = idle() && sel.length && !full;
       const mk = show && R && S.st >= i ? (() => { const w = R.pair.filter(q => q.i === 0).map(q => q.r[i]); const n = w.filter(x => x > 0).length, l = w.filter(x => x < 0).length; return `<small class="rk">贏 ${n}・輸 ${l}</small>`; })() : '';
       return `<div class="srow${can ? ' can' : ''}${bad && full ? ' bad' : ''}" data-row="${i}"><div class="ssl"><b>${POS[i]}</b><span>${rowInfo(i)}</span>${mk}</div><div class="ssc">${a.map(c => `<button class="sx" data-c="${c}" ${idle() ? '' : 'tabindex="-1"'}>${card(c)}</button>`).join('')}${'<i class="slot"></i>'.repeat(SIZE[i] - a.length)}</div></div>`; }).join('') + (bad ? '<p class="foul">倒水了：後墩要最大，中墩第二，前墩最小</p>' : '');
   }
