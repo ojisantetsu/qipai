@@ -246,3 +246,4 @@ dialog table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0;te
 .ptx{margin:2px 0;font-size:14px;color:#2F6F4B}.stp{margin:6px 0;padding-left:22px;font-size:14px;line-height:1.6}.stp li+li{margin-top:2px}.pq{margin:4px 0 0;font-size:15px}.pq b{font-size:17px}
 .ptc summary,.ptc>summary{cursor:pointer;font-size:14px;color:#3E6E8E;margin-top:4px}details.ptc>summary{font-size:15px;font-weight:700;color:inherit}
 .rtl>div{display:grid;grid-template-columns:56px 1fr;gap:2px 8px;align-items:center;padding:6px 0;border-bottom:1px solid #0001}.rtl small{grid-column:2;color:#5d5868;font-size:13px}
+.pt0 summary{cursor:pointer;font-size:14px;color:#3E6E8E;margin-top:4px}ul.stp{padding-left:20px}
