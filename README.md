@@ -31,6 +31,7 @@
 - `gongzhu-core.js`、`gongzhu.js`、`gongzhu.png`、`paper.png`：拱豬的規則與電腦對手、牌桌、角色圖（原創）、牌面紙紋
 - `hongdian-core.js`、`hongdian.js`、`hongdian.png`：撿紅點的規則與電腦對手、牌桌、角色圖（原創）
 - `bridge-core.js`、`bridge-bid.js`、`bridge.js`：橋牌的規則與電腦、叫牌、牌桌
+- `sky-faces.js`：撲克牌遊戲共用的「天空小夥伴」角色、表情和白天／夜空背景
 - `mahjong-core.js`、`mahjong.js`：麻將的規則、算台與電腦、牌面與牌桌
 - `go-core.js`、`go.js`、`go-lessons.js`、`go-*.webp`：圍棋的規則與電腦、畫面、入門課、圖
 - `pieces.js`、`chess.webp`、`chess-board.webp`、`chess-sky.webp`：西洋棋的棋子、棋盤和背景（原創水彩）
