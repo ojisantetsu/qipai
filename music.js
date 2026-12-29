@@ -8,7 +8,7 @@ const BGM = (() => {
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch { } };
   const level = () => P.vol * P.vol; // 音量滑桿用平方，聽起來比較平均
   function ensure() { if (ctx) return true; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false; ctx = new AC(); master = ctx.createGain(); master.gain.value = level(); master.connect(ctx.destination); return true; }
-  async function load(id) { if (buf[id]) return buf[id]; const r = await fetch('music/' + id + '.m4a'); const a = await r.arrayBuffer(); const b = await new Promise((ok, no) => { const p = ctx.decodeAudioData(a, ok, no); if (p && p.catch) p.catch(no); }); for (const k in buf) if (k !== id) delete buf[k]; buf[id] = b; return b; }
+  async function load(id) { if (buf[id]) return buf[id]; let r = await fetch('music/' + id + '.m4a'); if (!r.ok) r = await fetch('music/' + id + '.mp3'); if (!r.ok) throw new Error('no music'); const a = await r.arrayBuffer(); const b = await new Promise((ok, no) => { const p = ctx.decodeAudioData(a, ok, no); if (p && p.catch) p.catch(no); }); for (const k in buf) if (k !== id) delete buf[k]; buf[id] = b; return b; }
   function fadeOut() { if (!src) return; const s = src, gg = g, t = ctx.currentTime; gg.gain.cancelScheduledValues(t); gg.gain.setValueAtTime(gg.gain.value, t); gg.gain.linearRampToValueAtTime(0, t + 0.8); setTimeout(() => { try { s.stop(); } catch { } s.disconnect(); gg.disconnect(); }, 900); src = g = null; cur = null; }
   async function start() {
     const id = want; if (!P.on || !id || !LOOP[id] || !unlocked || !ensure()) return; if (cur === id && src) return;
