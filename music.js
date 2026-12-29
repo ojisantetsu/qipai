@@ -3,7 +3,7 @@
 const BGM = (() => {
   'use strict';
   const LOOP = {"home": {"start": 27.03, "end": 83.2163}, "chess": {"start": 27.31, "end": 84.9441}, "xiangqi": {"start": 32.72, "end": 89.4413}, "go": {"start": 24.15, "end": 100.4818}, "gongzhu": {"start": 32.32, "end": 104.5356}, "hongdian": {"start": 24.66, "end": 95.1471}, "bridge": {"start": 21.97, "end": 112.8825}, "shisan": {"start": 22.73, "end": 85.0596}, "mahjong": {"start": 11.05, "end": 95.3666}}, KEY = 'qipai-bgm';
-  let P = { on: true, vol: 0.6 }; try { Object.assign(P, JSON.parse(localStorage.getItem(KEY)) || {}); } catch { }
+  let P = { on: false, vol: 0.6 }; try { Object.assign(P, JSON.parse(localStorage.getItem(KEY)) || {}); } catch { }
   let ctx = null, master = null, want = null, cur = null, src = null, g = null, buf = {}, token = 0, unlocked = false;
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch { } };
   const level = () => P.vol * P.vol; // 音量滑桿用平方，聽起來比較平均
