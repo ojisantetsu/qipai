@@ -17,7 +17,8 @@ const BGM = (() => {
     gg.gain.setValueAtTime(0, ctx.currentTime); gg.gain.linearRampToValueAtTime(1, ctx.currentTime + 1.2); s.connect(gg); gg.connect(master); s.start(); src = s; g = gg; cur = id;
   }
   function play(id) { want = id; start(); }
-  function unlock() { if (unlocked) return; if (!ensure()) return; unlocked = true; if (ctx.state === 'suspended') ctx.resume(); start(); }
+  let fresh = false; // 第一次點擊只用來解鎖聲音，不算按了音樂開關
+  function unlock() { if (unlocked) return; if (!ensure()) return; unlocked = true; fresh = true; setTimeout(() => { fresh = false; }, 400); if (ctx.state === 'suspended') ctx.resume(); start(); }
   ['pointerdown', 'keydown', 'touchend'].forEach(e => addEventListener(e, unlock, { capture: true, passive: true }));
   document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) ctx.suspend(); else if (P.on) ctx.resume(); });
   function set(on) { P.on = on; save(); if (on) { unlock(); start(); } else { token++; if (ctx) fadeOut(); } sync(); }
@@ -26,5 +27,5 @@ const BGM = (() => {
   const menu = () => TX`<fieldset><legend>背景音樂</legend><div class="opts"><label><input type="radio" name="bgm" value="true" ${P.on ? 'checked' : ''}><span>開</span></label><label><input type="radio" name="bgm" value="false" ${P.on ? '' : 'checked'}><span>關</span></label></div><label class="bgv">音量<input type="range" name="bgmvol" min="0" max="1" step="0.05" value="${P.vol}" oninput="BGM.vol(this.value)"></label></fieldset>`;
   function change(e) { const n = e.target.name; if (n === 'bgm') { set(e.target.value === 'true'); return true; } if (n === 'bgmvol') { vol(e.target.value); return true; } return false; }
   setTimeout(sync);
-  return { play, set, vol, menu, change, sync, toggle: () => set(!P.on), state: () => ({ cur, want, unlocked, ctx: ctx && ctx.state, P }) };
+  return { play, set, vol, menu, change, sync, toggle: () => { if (fresh && P.on) { fresh = false; return; } set(!P.on); }, state: () => ({ cur, want, unlocked, ctx: ctx && ctx.state, P }) };
 })();
