@@ -81,17 +81,7 @@ function ShisanCore() {
 
   /* ---------- 機率小教室 ---------- */
   const COUNT = [1302540, 1098240, 123552, 54912, 10200, 5108, 3744, 624, 40], TOTAL = 2598960;
-  const WHY = [
-    TX('五張點數都不同：C(13,5)=1287 種點數組合 × 每張 4 種花色 4⁵=1024 ＝ 1,317,888；扣掉其中的順子 10,240 和同花 5,148，同花順被扣了兩次要加回 40 ＝ 1,302,540'),
-    TX('選一個點數當對子 13 種 × 這個點數選 2 張花色 C(4,2)=6 × 另外 3 個不同點數 C(12,3)=220 × 每張 4 種花色 4³=64 ＝ 1,098,240'),
-    TX('選兩個點數當對子 C(13,2)=78 × 各選 2 張花色 6×6 × 最後一張從剩下 11 個點數選 11 × 4 種花色 ＝ 123,552'),
-    TX('選三條的點數 13 × 選 3 張花色 C(4,3)=4 × 另外 2 個不同點數 C(12,2)=66 × 每張 4 種花色 16 ＝ 54,912'),
-    TX('順子有 10 種（A2345 到 10JQKA）× 每張 4 種花色 4⁵=1024，扣掉同花順 40 ＝ 10,200'),
-    TX('選一種花色 4 × 這個花色選 5 張 C(13,5)=1287，扣掉同花順 40 ＝ 5,108'),
-    TX('選三條的點數 13 × 選 3 張花色 4 × 選對子的點數 12 × 選 2 張花色 6 ＝ 3,744'),
-    TX('選鐵支的點數 13 × 最後一張從剩下 48 張選 ＝ 624'),
-    TX('順子 10 種 × 花色 4 種 ＝ 40（其中 10JQKA 的 4 組就是同花大順）')];
   function lab(n, rnd = Math.random) { const c = new Array(9).fill(0), d = Array.from({ length: 52 }, (_, i) => i); for (let t = 0; t < n; t++) { for (let i = 0; i < 5; i++) { const j = i + ((rnd() * (52 - i)) | 0); [d[i], d[j]] = [d[j], d[i]]; } c[catOf(eval5(d.slice(0, 5)))]++; } return c; }
 
-  return { suit, rank, RN, SS, SNAME, TYPE, POS, SIZE, eval5, eval3, ev, catOf, name, foul, cname, deal, byRank, bySuit, special, wp, all, greedy, arrange, top, value, evs, score, COUNT, TOTAL, WHY, lab, Q };
+  return { suit, rank, RN, SS, SNAME, TYPE, POS, SIZE, eval5, eval3, ev, catOf, name, foul, cname, deal, byRank, bySuit, special, wp, all, greedy, arrange, top, value, evs, score, COUNT, TOTAL, lab, Q };
 }

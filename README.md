@@ -35,6 +35,7 @@
 - `hongdian-core.js`、`hongdian.js`、`hongdian.png`：撿紅點的規則與電腦對手、牌桌、角色圖（原創）
 - `bridge-core.js`、`bridge-bid.js`、`bridge-school.js`、`bridge.js`：橋牌的規則與電腦、正式叫牌、校園橋牌叫牌、牌桌
 - `shisan-core.js`、`shisan.js`：十三支的牌型、比牌、電腦排牌、牌桌和機率小教室
+- `i18n.js`、`i18n/en.js`、`i18n/ja.js`：中文、英文、日文切換。程式裡的中文寫成 TX`…`，其他語言查字典（預設英文）
 - `music.js`、`music/`：背景音樂（每個遊戲一首，前段播一次、循環段無縫接續，AAC 格式）
 - `sky-faces.js`：撲克牌遊戲共用的「天空小夥伴」角色、表情和白天／夜空背景
 - `mahjong-core.js`、`mahjong.js`：麻將的規則、算台與電腦、牌面與牌桌

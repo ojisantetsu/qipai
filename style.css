@@ -250,3 +250,10 @@ dialog table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0;te
 /* 背景音樂 */
 .title{position:relative}.hbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.lng{display:flex;gap:4px}.lng button{border:0;border-radius:16px;background:#ffffff14;color:inherit;font-size:13px;padding:6px 10px;min-height:34px}.lng button[aria-pressed=true]{background:#ffffff40;font-weight:700}.bgmb{border:0;border-radius:18px;background:#ffffff1f;color:inherit;font-size:14px;padding:8px 14px;min-height:36px}.bgmb[aria-pressed=false]{opacity:.6}
 .bgv{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:15px}.bgv input{flex:1;accent-color:var(--gold,#E8B02F)}
+/* 英文、日文：標題列改用一般字體，太長就縮小、不換行 */
+html:not([lang^=zh]) .bar h2{font:700 clamp(15px,4.4vw,21px)/1.35 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+html:not([lang^=zh]) .bar .ic{white-space:nowrap}
+html:not([lang^=zh]) .seg button{white-space:nowrap}
+html[lang=ja]{--sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",system-ui,sans-serif}html[lang=ja] body{font-family:var(--sans)}
+html:not([lang^=zh]) .sky.me{font-size:11px;font-family:var(--sans);letter-spacing:-.02em}
+@media (max-width:520px){html:not([lang^=zh]) .seg button{padding:0 9px;font-size:14px}html:not([lang^=zh]) .bar{gap:4px;padding:8px 6px}html:not([lang^=zh]) .bar .ic{padding:0 4px;font-size:15px}}
