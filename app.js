@@ -29,6 +29,7 @@
   function route() {
     const id = location.hash.slice(1), on = Object.hasOwn(rooms, id); home.hidden = on; scrollTo(0, 0);
     for (const k in rooms) { document.getElementById(k).hidden = k !== id; if (k !== id) rooms[k].close(); }
+    BGM.play(on ? id : 'home');
     if (on) { set('qipai-last', id); const c = CATS.find(x => x[2].includes(id)); if (c) { cat = c[0]; set('qipai-cat', cat); } rooms[id].open(document.getElementById(id)); if (fresh && rooms[id].saved()) rooms[id].again(); } else draw(); fresh = false;
   }
   addEventListener('hashchange', route); route();

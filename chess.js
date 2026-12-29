@@ -232,8 +232,8 @@ const ChessGame = (() => {
     if (!d.open) d.showModal();
   }
   function menu() {
-    const d = $('#dMenu'); d.innerHTML = `<h3>選單</h3><form>${cfg.foe === 'ai' ? opts('level', '電腦難度', lvl) : ''}${opts('sound', '聲音', [['true', '開'], ['false', '關']])}</form><button class="big" data-m="close">回到棋盤</button><button class="plain" data-m="flip">翻轉棋盤</button><button class="plain" data-m="rule">規則說明</button><button class="plain" data-m="new">開新的一盤</button>${QUIT.btn}`;
-    d.querySelector('form').onchange = e => { const { name: n, value: v } = e.target; cfg[n] = n === 'level' ? +v : n === 'sound' ? v === 'true' : v; store(); drawInfo(); };
+    const d = $('#dMenu'); d.innerHTML = `<h3>選單</h3><form>${cfg.foe === 'ai' ? opts('level', '電腦難度', lvl) : ''}${opts('sound', '音效', [['true', '開'], ['false', '關']])}${BGM.menu()}</form><button class="big" data-m="close">回到棋盤</button><button class="plain" data-m="flip">翻轉棋盤</button><button class="plain" data-m="rule">規則說明</button><button class="plain" data-m="new">開新的一盤</button>${QUIT.btn}`;
+    d.querySelector('form').onchange = e => { if (BGM.change(e)) return; const { name: n, value: v } = e.target; cfg[n] = n === 'level' ? +v : n === 'sound' ? v === 'true' : v; store(); drawInfo(); };
     d.onclick = e => { const b = e.target.closest('[data-m]'); if (!b || !QUIT(b)) return; d.close(); if (b.dataset.m === 'quit') { started = false; store(); location.hash = ''; return; } const a = b.dataset.m; if (a === 'flip') { flip = !flip; for (const s in els) els[s].style.transform = tr(+s); store(); drawCells(); drawInfo(); } if (a === 'rule') rules(); if (a === 'new') ask4new(); };
     d.showModal();
   }
