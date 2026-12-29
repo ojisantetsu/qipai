@@ -248,5 +248,5 @@ dialog table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0;te
 .rtl>div{display:grid;grid-template-columns:56px 1fr;gap:2px 8px;align-items:center;padding:6px 0;border-bottom:1px solid #0001}.rtl small{grid-column:2;color:#5d5868;font-size:13px}
 .pt0 summary{cursor:pointer;font-size:14px;color:#3E6E8E;margin-top:4px}ul.stp{padding-left:20px}
 /* 背景音樂 */
-.title{position:relative}.bgmb{position:absolute;right:0;top:4px;border:0;border-radius:18px;background:#ffffff1f;color:inherit;font-size:14px;padding:8px 14px;min-height:36px}.bgmb[aria-pressed=false]{opacity:.6}
+.title{position:relative}.hbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.lng{display:flex;gap:4px}.lng button{border:0;border-radius:16px;background:#ffffff14;color:inherit;font-size:13px;padding:6px 10px;min-height:34px}.lng button[aria-pressed=true]{background:#ffffff40;font-weight:700}.bgmb{border:0;border-radius:18px;background:#ffffff1f;color:inherit;font-size:14px;padding:8px 14px;min-height:36px}.bgmb[aria-pressed=false]{opacity:.6}
 .bgv{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:15px}.bgv input{flex:1;accent-color:var(--gold,#E8B02F)}

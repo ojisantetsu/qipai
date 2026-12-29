@@ -15,7 +15,7 @@
 
 </defs></svg>
 <main id="home">
-  <header class="title"><button class="bgmb" data-bgm-home onclick="BGM.toggle()" aria-pressed="true">♪ 音樂 開</button><h1>起手有回</h1><p class="sub">想一想，再出手；走錯了，再想一次。</p><p>和家人一起學下棋、打牌</p></header>
+  <header class="title"><div class="hbar"><div class="lng" role="group" aria-label="語言 Language 言語"></div><button class="bgmb" data-bgm-home onclick="BGM.toggle()" aria-pressed="true">♪ 音樂 開</button></div><h1>起手有回</h1><p class="sub">想一想，再出手；走錯了，再想一次。</p><p class="sub2">和家人一起學下棋、打牌</p></header>
   <section class="table" id="table" aria-label="遊戲"></section>
 </main>
 <main id="chess" class="room" hidden></main>
@@ -27,6 +27,7 @@
 <main id="go" class="room" hidden></main>
 <main id="shisan" class="room" hidden></main>
 <script src="chess-core.js"></script>
+<script src="i18n.js"></script>
 <script src="pieces.js"></script>
 <script src="music.js"></script>
 <script src="sky-faces.js"></script>

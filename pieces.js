@@ -8,5 +8,5 @@ const PIECE_ART = (() => {
 })();
 
 /* 選單的「不存檔，回首頁」：按兩次才會生效，免得誤按 */
-const QUIT = b => { if (b.dataset.m !== 'quit' || b.dataset.sure) return true; b.dataset.sure = 1; b.textContent = '確定嗎？進度會消失，再按一次'; return false; };
-QUIT.btn = '<button class="plain" data-m="quit">不存檔，回首頁</button>';
+const QUIT = b => { if (b.dataset.m !== 'quit' || b.dataset.sure) return true; b.dataset.sure = 1; b.textContent = TX('確定嗎？進度會消失，再按一次'); return false; };
+QUIT.btn = TX('<button class="plain" data-m="quit">不存檔，回首頁</button>');

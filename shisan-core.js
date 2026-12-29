@@ -3,9 +3,9 @@
 function ShisanCore() {
   'use strict';
   const suit = c => (c / 13) | 0, rank = c => c % 13;
-  const RN = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'], SS = ['♠', '♥', '♦', '♣'], SNAME = ['黑桃', '紅心', '方塊', '梅花'];
-  const TYPE = ['散牌', '對子', '兩對', '三條', '順子', '同花', '葫蘆', '鐵支', '同花順'];
-  const POS = ['前墩', '中墩', '後墩'], SIZE = [3, 5, 5];
+  const RN = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'], SS = ['♠', '♥', '♦', '♣'], SNAME = [TX('黑桃'), TX('紅心'), TX('方塊'), TX('梅花')];
+  const TYPE = [TX('散牌'), TX('對子'), TX('兩對'), TX('三條'), TX('順子'), TX('同花'), TX('葫蘆'), TX('鐵支'), TX('同花順')];
+  const POS = [TX('前墩'), TX('中墩'), TX('後墩')], SIZE = [3, 5, 5];
   const B = 14, K5 = B ** 5;
   const enc = (cat, rs) => { let v = cat * K5; for (let i = 0; i < 5; i++) v += (rs[i] === undefined ? 0 : rs[i] + 1) * B ** (4 - i); return v; };
   const catOf = v => Math.floor(v / K5);
@@ -25,7 +25,7 @@ function ShisanCore() {
   }
   function eval3(cs) { const g = groups(cs), rs = g.map(x => x[1]); return enc(g[0][0] === 3 ? 3 : g[0][0] === 2 ? 1 : 0, rs); }
   const ev = (cs, i) => i ? eval5(cs) : eval3(cs);
-  function name(v, cs) { const c = catOf(v); if (c === 8 && cs && cs.some(x => rank(x) === 12) && cs.some(x => rank(x) === 11)) return '同花大順'; return TYPE[c]; }
+  function name(v, cs) { const c = catOf(v); if (c === 8 && cs && cs.some(x => rank(x) === 12) && cs.some(x => rank(x) === 11)) return TX('同花大順'); return TYPE[c]; }
   const foul = a => !(ev(a[0], 0) <= ev(a[1], 1) && ev(a[1], 1) <= ev(a[2], 2));
   const cname = c => SNAME[suit(c)] + RN[rank(c)];
   const deal = (rnd = Math.random) => { const d = Array.from({ length: 52 }, (_, i) => i); for (let i = 51; i > 0; i--) { const j = (rnd() * (i + 1)) | 0; [d[i], d[j]] = [d[j], d[i]]; } return [0, 1, 2, 3].map(p => d.slice(p * 13, p * 13 + 13).sort(byRank)); };
@@ -33,8 +33,8 @@ function ShisanCore() {
 
   /* ---------- 特殊牌型（選項，預設關） ---------- */
   function special(h) {
-    const g = groups(h); if (g.length === 13) return { k: 'dragon', name: '一條龍', pt: 13 };
-    if (g.reduce((a, x) => a + (x[0] >> 1), 0) >= 6) return { k: 'pairs', name: '六對半', pt: 3 };
+    const g = groups(h); if (g.length === 13) return { k: 'dragon', name: TX('一條龍'), pt: 13 };
+    if (g.reduce((a, x) => a + (x[0] >> 1), 0) >= 6) return { k: 'pairs', name: TX('六對半'), pt: 3 };
     return null;
   }
 
@@ -82,15 +82,15 @@ function ShisanCore() {
   /* ---------- 機率小教室 ---------- */
   const COUNT = [1302540, 1098240, 123552, 54912, 10200, 5108, 3744, 624, 40], TOTAL = 2598960;
   const WHY = [
-    '五張點數都不同：C(13,5)=1287 種點數組合 × 每張 4 種花色 4⁵=1024 ＝ 1,317,888；扣掉其中的順子 10,240 和同花 5,148，同花順被扣了兩次要加回 40 ＝ 1,302,540',
-    '選一個點數當對子 13 種 × 這個點數選 2 張花色 C(4,2)=6 × 另外 3 個不同點數 C(12,3)=220 × 每張 4 種花色 4³=64 ＝ 1,098,240',
-    '選兩個點數當對子 C(13,2)=78 × 各選 2 張花色 6×6 × 最後一張從剩下 11 個點數選 11 × 4 種花色 ＝ 123,552',
-    '選三條的點數 13 × 選 3 張花色 C(4,3)=4 × 另外 2 個不同點數 C(12,2)=66 × 每張 4 種花色 16 ＝ 54,912',
-    '順子有 10 種（A2345 到 10JQKA）× 每張 4 種花色 4⁵=1024，扣掉同花順 40 ＝ 10,200',
-    '選一種花色 4 × 這個花色選 5 張 C(13,5)=1287，扣掉同花順 40 ＝ 5,108',
-    '選三條的點數 13 × 選 3 張花色 4 × 選對子的點數 12 × 選 2 張花色 6 ＝ 3,744',
-    '選鐵支的點數 13 × 最後一張從剩下 48 張選 ＝ 624',
-    '順子 10 種 × 花色 4 種 ＝ 40（其中 10JQKA 的 4 組就是同花大順）'];
+    TX('五張點數都不同：C(13,5)=1287 種點數組合 × 每張 4 種花色 4⁵=1024 ＝ 1,317,888；扣掉其中的順子 10,240 和同花 5,148，同花順被扣了兩次要加回 40 ＝ 1,302,540'),
+    TX('選一個點數當對子 13 種 × 這個點數選 2 張花色 C(4,2)=6 × 另外 3 個不同點數 C(12,3)=220 × 每張 4 種花色 4³=64 ＝ 1,098,240'),
+    TX('選兩個點數當對子 C(13,2)=78 × 各選 2 張花色 6×6 × 最後一張從剩下 11 個點數選 11 × 4 種花色 ＝ 123,552'),
+    TX('選三條的點數 13 × 選 3 張花色 C(4,3)=4 × 另外 2 個不同點數 C(12,2)=66 × 每張 4 種花色 16 ＝ 54,912'),
+    TX('順子有 10 種（A2345 到 10JQKA）× 每張 4 種花色 4⁵=1024，扣掉同花順 40 ＝ 10,200'),
+    TX('選一種花色 4 × 這個花色選 5 張 C(13,5)=1287，扣掉同花順 40 ＝ 5,108'),
+    TX('選三條的點數 13 × 選 3 張花色 4 × 選對子的點數 12 × 選 2 張花色 6 ＝ 3,744'),
+    TX('選鐵支的點數 13 × 最後一張從剩下 48 張選 ＝ 624'),
+    TX('順子 10 種 × 花色 4 種 ＝ 40（其中 10JQKA 的 4 組就是同花大順）')];
   function lab(n, rnd = Math.random) { const c = new Array(9).fill(0), d = Array.from({ length: 52 }, (_, i) => i); for (let t = 0; t < n; t++) { for (let i = 0; i < 5; i++) { const j = i + ((rnd() * (52 - i)) | 0); [d[i], d[j]] = [d[j], d[i]]; } c[catOf(eval5(d.slice(0, 5)))]++; } return c; }
 
   return { suit, rank, RN, SS, SNAME, TYPE, POS, SIZE, eval5, eval3, ev, catOf, name, foul, cname, deal, byRank, bySuit, special, wp, all, greedy, arrange, top, value, evs, score, COUNT, TOTAL, WHY, lab, Q };

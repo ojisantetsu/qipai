@@ -3,8 +3,8 @@ function MahjongCore() {
   'use strict';
   const WT = .25;
   // 牌：0–8 萬、9–17 筒、18–26 索、27–30 東南西北、31–33 中發白、34–37 春夏秋冬、38–41 梅蘭菊竹
-  const NUM = '一二三四五六七八九', HON = '東南西北中發白', FL = '春夏秋冬梅蘭菊竹', RULE = { tp: '台北台', so: '南部台', tt: '台東台' }, BASE = 30, TAI = 10, KEEP = 16;
-  const name = t => t < 27 ? NUM[t % 9] + '萬筒索'[(t / 9) | 0] : t < 34 ? (t === 31 ? '紅中' : t === 32 ? '青發' : t === 33 ? '白板' : HON[t - 27] + '風') : FL[t - 34], su = t => t < 27 ? (t / 9) | 0 : 3, nx = p => (p + 1) & 3;
+  const NUM = TX('一二三四五六七八九'), HON = TX('東南西北中發白'), FL = TX('春夏秋冬梅蘭菊竹'), RULE = { tp: TX('台北台'), so: TX('南部台'), tt: TX('台東台') }, BASE = 30, TAI = 10, KEEP = 16;
+  const name = t => t < 27 ? NUM[t % 9] + TX('萬筒索')[(t / 9) | 0] : t < 34 ? (t === 31 ? TX('紅中') : t === 32 ? TX('青發') : t === 33 ? TX('白板') : HON[t - 27] + TX('風')) : FL[t - 34], su = t => t < 27 ? (t / 9) | 0 : 3, nx = p => (p + 1) & 3;
   const cnt = h => { const c = new Int8Array(34); for (const t of h) c[t]++; return c; };
 
   /* ---------- 還差幾步聽牌 ---------- */
@@ -57,24 +57,24 @@ function MahjongCore() {
   const VAL = { // [台北台, 南部台]
     門清: [1, 1], 自摸: [1, 1], 門清自摸: [3, 3], 搶槓: [1, 1], 槓上開花: [1, 1], 海底撈月: [1, 1], 河底撈魚: [1, 1], 獨聽: [1, 0], 全求人: [2, 2], 半求人: [1, 0], 平胡: [2, 2], 三暗刻: [2, 2], 四暗刻: [5, 4], 五暗刻: [8, 4], 碰碰胡: [4, 2], 混一色: [4, 2], 清一色: [8, 4], 字一色: [16, 4], 小三元: [4, 2], 大三元: [8, 4], 小四喜: [8, 4], 大四喜: [16, 4], 天胡: [16, 4], 地胡: [16, 4], 門風: [1, 1], 圈風: [1, 1], 三元牌: [1, 1], 正花: [1, 0], 花槓: [2, 0], 八仙過海: [8, 0], 七搶一: [8, 0]
   };
-  function honors(S, p, K) { const r = [], d = K.filter(t => t > 30).length, g = seat(S, p); for (const t of K) { if (t > 30) r.push([name(t), 1]); else if (t > 26) { if (t - 27 === g) r.push([`門風（${name(t)}）`, 1]); if (t - 27 === S.wind) r.push([`圈風（${name(t)}）`, 1]); } } return r; }
-  function flowers(S, p) { const f = S.f[p], r = [], g = seat(S, p); if (S.rule === 'so') return r; if (S.rule === 'tt') { if (f.length) r.push([`花牌 ${f.length} 張`, f.length]); return r; } for (const b of [34, 38]) { const a = f.filter(t => t >= b && t < b + 4); if (a.length === 4) r.push([b === 34 ? '花槓（春夏秋冬）' : '花槓（梅蘭菊竹）', 2]); else if (a.includes(b + g)) r.push([`正花（${name(b + g)}）`, 1]); } return r; }
+  function honors(S, p, K) { const r = [], d = K.filter(t => t > 30).length, g = seat(S, p); for (const t of K) { if (t > 30) r.push([name(t), 1]); else if (t > 26) { if (t - 27 === g) r.push([TX`門風（${name(t)}）`, 1]); if (t - 27 === S.wind) r.push([TX`圈風（${name(t)}）`, 1]); } } return r; }
+  function flowers(S, p) { const f = S.f[p], r = [], g = seat(S, p); if (S.rule === 'so') return r; if (S.rule === 'tt') { if (f.length) r.push([TX`花牌 ${f.length} 張`, f.length]); return r; } for (const b of [34, 38]) { const a = f.filter(t => t >= b && t < b + 4); if (a.length === 4) r.push([b === 34 ? TX('花槓（春夏秋冬）') : TX('花槓（梅蘭菊竹）'), 2]); else if (a.includes(b + g)) r.push([TX`正花（${name(b + g)}）`, 1]); } return r; }
   function tally(S, p, t, self, fl = {}) { // 胡 t 這張牌有哪些台。S.h[p] 不含 t
     const M = S.m[p], n = 5 - M.length, c = cnt(S.h[p]), so = S.rule === 'so' ? 1 : 0, W = waits(c, n); c[t]++; const sp = split(c, n); if (!sp.length) return null;
     const mk = M.filter(m => m.k !== 'c').map(m => m.t), open = M.some(m => m.k !== 'a'), tot = L => L.reduce((a, x) => a + x[1], 0); let best = null;
     for (const [e, st] of sp) {
       const L = [], K = mk.concat(st.filter(x => x[0] === 'k').map(x => x[1])), V = k => { const v = VAL[k][so]; return v; }, add = (k, nm) => { const v = V(k); if (v) L.push([nm || k, v]); };
-      if (S.rule === 'tt') { for (const m of M) { const h = m.t > 26 ? 1 : 0, g = m.k === 'a' ? 2 : m.k === 'g' || m.k === 'j' ? 1 : 0; if (m.k !== 'c' && h + g) L.push([`${name(m.t)}${g === 2 ? '暗槓' : g ? '明槓' : '刻子'}`, h + g]); } for (const x of st) if (x[0] === 'k' && x[1] > 26) L.push([`${name(x[1])}刻子`, 1]); L.push(...flowers(S, p)); }
+      if (S.rule === 'tt') { for (const m of M) { const h = m.t > 26 ? 1 : 0, g = m.k === 'a' ? 2 : m.k === 'g' || m.k === 'j' ? 1 : 0; if (m.k !== 'c' && h + g) L.push([`${name(m.t)}${g === 2 ? TX('暗槓') : g ? TX('明槓') : TX('刻子')}`, h + g]); } for (const x of st) if (x[0] === 'k' && x[1] > 26) L.push([TX`${name(x[1])}刻子`, 1]); L.push(...flowers(S, p)); }
       else {
-        const sky = fl.heaven || fl.earth; if (fl.heaven) add('天胡'); else if (fl.earth) add('地胡'); else if (!open && self) add('門清自摸'); else { if (!open) add('門清'); if (self) add('自摸'); }
-        if (fl.rob) add('搶槓'); if (fl.kong && self) add('槓上開花'); if (fl.last) add(self ? '海底撈月' : '河底撈魚');
-        const all5 = M.length === 5 && M.every(m => m.k !== 'a'); if (all5) add(self ? '半求人' : '全求人');
-        if (W.length === 1 && !sky && !(all5 && !self)) { const ch = st.find(x => x[0] === 's' && t >= x[1] && t <= x[1] + 2 && (t === x[1] + 1 || t === x[1] && t % 9 === 6 || t === x[1] + 2 && t % 9 === 2)); add('獨聽', e === t ? '單吊' : ch ? t === ch[1] + 1 ? '中洞' : '邊張' : '獨聽'); }
-        const an = M.filter(m => m.k === 'a').length + st.filter(x => x[0] === 'k' && (self || x[1] !== t || st.some(y => y[0] === 's' && t >= y[1] && t <= y[1] + 2))).length; if (an > 2) add(an === 3 ? '三暗刻' : an === 4 ? '四暗刻' : '五暗刻');
-        if (K.length === 5) add('碰碰胡'); const used = [e, ...K, ...M.filter(m => m.k === 'c').map(m => m.t), ...st.filter(x => x[0] === 's').map(x => x[1])], su3 = new Set(used.filter(x => x < 27).map(su)), hon = used.some(x => x > 26);
-        if (!su3.size) add('字一色'); else if (su3.size === 1) add(hon ? '混一色' : '清一色');
-        if (!K.length && !hon && !S.f[p].length && !self && W.length > 1 && st.some(x => x[0] === 's' && (t === x[1] && t % 9 < 6 || t === x[1] + 2 && t % 9 > 2))) add('平胡');
-        const d = K.filter(x => x > 30).length, w = K.filter(x => x > 26 && x < 31).length; let KK = K; if (d === 3) { add('大三元'); KK = KK.filter(x => x < 31); } else if (d === 2 && e > 30) { add('小三元'); KK = KK.filter(x => x < 31); } if (w === 4) { add('大四喜'); KK = KK.filter(x => x > 30); } else if (w === 3 && e > 26 && e < 31) { add('小四喜'); KK = KK.filter(x => x > 30); } L.push(...honors(S, p, KK), ...flowers(S, p));
+        const sky = fl.heaven || fl.earth; if (fl.heaven) add(TX('天胡')); else if (fl.earth) add(TX('地胡')); else if (!open && self) add(TX('門清自摸')); else { if (!open) add(TX('門清')); if (self) add(TX('自摸')); }
+        if (fl.rob) add(TX('搶槓')); if (fl.kong && self) add(TX('槓上開花')); if (fl.last) add(self ? TX('海底撈月') : TX('河底撈魚'));
+        const all5 = M.length === 5 && M.every(m => m.k !== 'a'); if (all5) add(self ? TX('半求人') : TX('全求人'));
+        if (W.length === 1 && !sky && !(all5 && !self)) { const ch = st.find(x => x[0] === 's' && t >= x[1] && t <= x[1] + 2 && (t === x[1] + 1 || t === x[1] && t % 9 === 6 || t === x[1] + 2 && t % 9 === 2)); add(TX('獨聽'), e === t ? TX('單吊') : ch ? t === ch[1] + 1 ? TX('中洞') : TX('邊張') : TX('獨聽')); }
+        const an = M.filter(m => m.k === 'a').length + st.filter(x => x[0] === 'k' && (self || x[1] !== t || st.some(y => y[0] === 's' && t >= y[1] && t <= y[1] + 2))).length; if (an > 2) add(an === 3 ? TX('三暗刻') : an === 4 ? TX('四暗刻') : TX('五暗刻'));
+        if (K.length === 5) add(TX('碰碰胡')); const used = [e, ...K, ...M.filter(m => m.k === 'c').map(m => m.t), ...st.filter(x => x[0] === 's').map(x => x[1])], su3 = new Set(used.filter(x => x < 27).map(su)), hon = used.some(x => x > 26);
+        if (!su3.size) add(TX('字一色')); else if (su3.size === 1) add(hon ? TX('混一色') : TX('清一色'));
+        if (!K.length && !hon && !S.f[p].length && !self && W.length > 1 && st.some(x => x[0] === 's' && (t === x[1] && t % 9 < 6 || t === x[1] + 2 && t % 9 > 2))) add(TX('平胡'));
+        const d = K.filter(x => x > 30).length, w = K.filter(x => x > 26 && x < 31).length; let KK = K; if (d === 3) { add(TX('大三元')); KK = KK.filter(x => x < 31); } else if (d === 2 && e > 30) { add(TX('小三元')); KK = KK.filter(x => x < 31); } if (w === 4) { add(TX('大四喜')); KK = KK.filter(x => x > 30); } else if (w === 3 && e > 26 && e < 31) { add(TX('小四喜')); KK = KK.filter(x => x > 30); } L.push(...honors(S, p, KK), ...flowers(S, p));
       }
       if (!best || tot(L) > tot(best)) best = L;
     } return { L: best, n: tot(best) };
@@ -88,7 +88,7 @@ function MahjongCore() {
     const self = S.phase === 'act', t = self ? S.drawn : S.last.t, fl = { kong: S.kong, rob: !self && S.last.rob, last: !left(S), heaven: self && p === S.dealer && S.go === 1 && !S.calls, earth: self && p !== S.dealer && S.go <= 4 && !S.calls && !S.d[p].length }; let from = -1; if (self) take(S, p, t); else { from = S.last.p; if (S.last.rob) { const m = S.m[from].find(x => x.k === 'j' && x.t === t); m.k = 'p'; } else { S.d[from].pop(); S.log[S.log.length - 1].got = p; } }
     const T = tally(S, p, t, self, fl); S.end = Object.assign(settle(S, p, from, T, cap), { t, self }); S.phase = 'end'; return S.end;
   }
-  function flowerWin(S, p, from, fl) { const T = { L: [[from < 0 ? '八仙過海' : '七搶一', 8]], n: 8 }; S.end = Object.assign(settle(S, p, from, T, 0), { t: fl[fl.length - 1], self: from < 0, flower: true }); S.phase = 'end'; return null; }
+  function flowerWin(S, p, from, fl) { const T = { L: [[from < 0 ? TX('八仙過海') : TX('七搶一'), 8]], n: 8 }; S.end = Object.assign(settle(S, p, from, T, 0), { t: fl[fl.length - 1], self: from < 0, flower: true }); S.phase = 'end'; return null; }
 
   /* ---------- 電腦 ---------- */
   function view(S, p) { const v = new Int8Array(42); for (const t of S.h[p]) v[t]++; for (let q = 0; q < 4; q++) { for (const t of S.d[q]) v[t]++; for (const m of S.m[q]) { if (m.k === 'c') { v[m.t]++; v[m.t + 1]++; v[m.t + 2]++; } else if (m.k === 'a' && q !== p) v[m.t] += 4; else v[m.t] += m.k === 'p' ? 3 : 4; } } return v; }

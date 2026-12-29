@@ -2,12 +2,12 @@
 const SKY = (() => {
   const K = '#3A2B2E', P = '#F0857A', RED = '#E5533D', BLUE = '#5AB2EE';
   const C = {
-    sun: { name: '太陽', c: '#FFC23B', d: '#F59E1B', f: [50, 52, 1] },
-    moon: { name: '月亮', c: '#FFE27A', d: '#F2C94C', f: [44, 58, .92] },
-    star: { name: '星星', c: '#FFD447', d: '#F4B41A', f: [50, 57, .86] },
-    cloud: { name: '雲朵', c: '#FFFFFF', d: '#BFD9F2', f: [50, 60, .95] },
-    drop: { name: '雨滴', c: '#7CC6F5', d: '#4BA3E0', f: [50, 64, .86] },
-    saturn: { name: '土星', c: '#C9A4F2', d: '#A57EDB', f: [50, 52, .9] }
+    sun: { name: TX('太陽'), c: '#FFC23B', d: '#F59E1B', f: [50, 52, 1] },
+    moon: { name: TX('月亮'), c: '#FFE27A', d: '#F2C94C', f: [44, 58, .92] },
+    star: { name: TX('星星'), c: '#FFD447', d: '#F4B41A', f: [50, 57, .86] },
+    cloud: { name: TX('雲朵'), c: '#FFFFFF', d: '#BFD9F2', f: [50, 60, .95] },
+    drop: { name: TX('雨滴'), c: '#7CC6F5', d: '#4BA3E0', f: [50, 64, .86] },
+    saturn: { name: TX('土星'), c: '#C9A4F2', d: '#A57EDB', f: [50, 52, .9] }
   };
   function body(k) {
     const o = C[k], s = `fill="${o.c}"`, e = `stroke="${o.d}" stroke-width="2.5" stroke-linejoin="round"`;
@@ -32,7 +32,7 @@ const SKY = (() => {
       case 'wow': h = (big ? `<circle cx="${-ex}" cy="${ey - 1}" r="8" fill="#fff" stroke="${K}" stroke-width="3"/><circle cx="${ex}" cy="${ey - 1}" r="8" fill="#fff" stroke="${K}" stroke-width="3"/>` + dot(-ex, 3) + dot(ex, 3) + `<ellipse cx="0" cy="15" rx="7" ry="9" fill="${K}"/><path d="M-28 -24 l6 6 M28 -24 l-6 6 M-32 -10 h7 M32 -10 h-7" stroke="${K}" stroke-width="3" stroke-linecap="round"/>` : dot(-ex, 4.4) + dot(ex, 4.4) + `<ellipse cx="0" cy="11" rx="4.4" ry="5.6" fill="${K}"/>`) + L(`M${-ex - 5} ${ey - 10} Q${-ex} ${ey - 14} ${-ex + 5} ${ey - 10}`, 2.6) + L(`M${ex - 5} ${ey - 10} Q${ex} ${ey - 14} ${ex + 5} ${ey - 10}`, 2.6); blush = ''; break;
       case 'sleepy': h = L(`M${-ex - 5} ${ey} Q${-ex} ${ey + 4} ${-ex + 5} ${ey}`) + L(`M${ex - 5} ${ey} Q${ex} ${ey + 4} ${ex + 5} ${ey}`) + `<ellipse cx="0" cy="12" rx="4" ry="${big ? 7 : 5}" fill="${K}"/>` + (big ? `<circle cx="14" cy="15" r="5" fill="#BFE6FF" stroke="${BLUE}" stroke-width="1.5"/><g fill="${K}" font-family="sans-serif" font-weight="900"><text x="20" y="-26" font-size="15">Z</text><text x="33" y="-38" font-size="11">z</text></g>` : `<text x="22" y="-24" font-size="11" font-family="sans-serif" font-weight="900" fill="${K}">z</text>`); blush = ''; break;
       case 'excited': { const st = (cx, r) => `<path d="M${cx} ${ey - r} L${cx + r * .3} ${ey - r * .3} L${cx + r} ${ey} L${cx + r * .3} ${ey + r * .3} L${cx} ${ey + r} L${cx - r * .3} ${ey + r * .3} L${cx - r} ${ey} L${cx - r * .3} ${ey - r * .3}Z" fill="${big ? '#FF6B4A' : K}"/>`; h = st(-ex, big ? 8 : 6) + st(ex, big ? 8 : 6) + `<path d="M-10 4 Q0 6 10 4 Q9 ${big ? 22 : 17} 0 ${big ? 22 : 17} Q-9 ${big ? 22 : 17} -10 4Z" fill="${K}"/><path d="M-5 ${big ? 15 : 12} Q0 ${big ? 11 : 9} 5 ${big ? 15 : 12} Q3 ${big ? 19 : 15} 0 ${big ? 19 : 15} Q-3 ${big ? 19 : 15} -5 ${big ? 15 : 12}Z" fill="${RED}"/>` + (big ? `<g fill="#FFE066" stroke="${K}" stroke-width="1.5"><path d="M-34 -24 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z"/><path d="M34 -30 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/></g>` : ''); break; }
-      case 'scorn': h = L(`M${-ex - 5} ${ey} H${-ex + 5}`) + L(`M${ex - 5} ${ey} H${ex + 5}`) + dot(-ex + 2.5, 2.6) + dot(ex + 2.5, 2.6) + L(`M${ex - 6} ${ey - 9} L${ex + 5} ${ey - 12}`, 2.6) + L('M-6 11 Q2 12 8 7') + (big ? `<text x="18" y="-22" font-size="14" font-family="sans-serif" font-weight="900" fill="${K}">哼</text>` : ''); blush = ''; break;
+      case 'scorn': h = L(`M${-ex - 5} ${ey} H${-ex + 5}`) + L(`M${ex - 5} ${ey} H${ex + 5}`) + dot(-ex + 2.5, 2.6) + dot(ex + 2.5, 2.6) + L(`M${ex - 6} ${ey - 9} L${ex + 5} ${ey - 12}`, 2.6) + L('M-6 11 Q2 12 8 7') + (big ? TX`<text x="18" y="-22" font-size="14" font-family="sans-serif" font-weight="900" fill="${K}">哼</text>` : ''); blush = ''; break;
     }
     return `<g transform="translate(${x} ${y}) scale(${s})">${blush}${h}</g>`;
   }
@@ -45,13 +45,13 @@ const SKY = (() => {
   // 這一場的角色：cast[座位] = 角色，0 是玩家自己
   function cast(seats, keep) { const L = Object.keys(C).sort(() => Math.random() - .5), r = [null]; for (const p of seats) r[p] = keep && keep[p] && !r.includes(keep[p]) ? keep[p] : L.find(k => !r.includes(k) && !(keep || []).includes(k)) || L.find(k => !r.includes(k)); return r; }
   function picker(d, seats, names, get, put) { // 新的一場：點頭像換角色，或整組換
-    const draw = () => { const c = get(); d.innerHTML = `<legend>這一場的玩家（點頭像可以換）</legend><div class="skc">${seats.map(p => `<button type="button" data-sk="${p}">${svg(c[p], 'happy', 2)}<b>${names[p]}</b><small>${C[c[p]].name}</small></button>`).join('')}<button type="button" class="skr" data-sk="r">隨機<br>換一組</button></div>`; };
+    const draw = () => { const c = get(); d.innerHTML = TX`<legend>這一場的玩家（點頭像可以換）</legend><div class="skc">${seats.map(p => `<button type="button" data-sk="${p}">${svg(c[p], 'happy', 2)}<b>${names[p]}</b><small>${C[c[p]].name}</small></button>`).join('')}<button type="button" class="skr" data-sk="r">隨機<br>換一組</button></div>`; };
     d.onclick = e => { const b = e.target.closest('[data-sk]'); if (!b) return; const c = get().slice(), v = b.dataset.sk; if (v === 'r') put(cast(seats)); else { const p = +v, K = Object.keys(C); let i = K.indexOf(c[p]); do i = (i + 1) % K.length; while (c.includes(K[i])); c[p] = K[i]; put(c); } draw(); }; draw();
   }
   // 白天黃昏粉彩、晚上夢幻夜空；選單可以固定
   const pref = () => { try { return localStorage.getItem('qipai-sky') || 'auto'; } catch { return 'auto'; } };
   function theme(el) { const p = pref(), h = new Date().getHours(), day = p === 'day' || p === 'auto' && h >= 6 && h < 18; el.classList.add('skyroom'); el.classList.toggle('day', day); el.classList.toggle('night', !day); }
-  const menu = () => `<fieldset><legend>背景</legend><div class="opts">${[['auto', '看時間'], ['day', '黃昏粉彩'], ['night', '夢幻夜空']].map(([v, x]) => `<label><input type="radio" name="sky" value="${v}" ${pref() === v ? 'checked' : ''}><span>${x}</span></label>`).join('')}</div></fieldset>`;
+  const menu = () => TX`<fieldset><legend>背景</legend><div class="opts">${[['auto', TX('看時間')], ['day', TX('黃昏粉彩')], ['night', TX('夢幻夜空')]].map(([v, x]) => `<label><input type="radio" name="sky" value="${v}" ${pref() === v ? 'checked' : ''}><span>${x}</span></label>`).join('')}</div></fieldset>`;
   const setPref = (v, el) => { try { localStorage.setItem('qipai-sky', v); } catch { } theme(el); };
   return { C, KEYS: Object.keys(C), svg, moods, head, cast, picker, theme, menu, setPref };
 })();

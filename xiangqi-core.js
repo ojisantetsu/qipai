@@ -77,14 +77,14 @@ function XiangqiCore() {
     const ck = inCheck(); if (!legal().length) return ck ? 'mate' : 'stuck'; if (weak()) return 'material'; if (half >= 120) return 'sixty';
     if (repeats() >= 3) { const p = perpetual(); return p < 0 ? 'repeat' : p ? 'perpB' : 'perpR'; } return ck ? 'check' : 'play';
   }
-  const NM = ['帥仕相傌俥炮兵', '將士象馬車包卒'], HZ = '一二三四五六七八九', FW = '１２３４５６７８９';
+  const NM = [TX('帥仕相傌俥炮兵'), TX('將士象馬車包卒')], HZ = TX('一二三四五六七八九'), FW = TX('１２３４５６７８９');
   const pname = p => NM[p >> 3][(p & 7) - 1];
   const file = (s, side) => side ? FW[col(s)] : HZ[8 - col(s)];
   function text(m) { // 傳統棋譜，例如 炮二平五
     const f = from(m), t = to(m), p = b[f], k = p & 7, sd = p & 8, up = sd ? row(t) - row(f) : row(f) - row(t), num = n => (sd ? FW : HZ)[n - 1];
     const same = SQ.filter(s => b[s] === p && col(s) === col(f)); let h = pname(p) + file(f, sd);
-    if (same.length > 1 && k > 3) { const o = sd ? same.slice().reverse() : same, i = o.indexOf(f); h = (o.length === 2 ? '前後' : o.length === 3 ? '前中後' : '前二三四五')[i] + pname(p); }
-    return h + (up === 0 ? '平' + file(t, sd) : (up > 0 ? '進' : '退') + (k === 2 || k === 3 || k === 4 ? file(t, sd) : num(Math.abs(up))));
+    if (same.length > 1 && k > 3) { const o = sd ? same.slice().reverse() : same, i = o.indexOf(f); h = (o.length === 2 ? TX('前後') : o.length === 3 ? TX('前中後') : TX('前二三四五'))[i] + pname(p); }
+    return h + (up === 0 ? TX('平') + file(t, sd) : (up > 0 ? TX('進') : TX('退')) + (k === 2 || k === 3 || k === 4 ? file(t, sd) : num(Math.abs(up))));
   }
   const name = s => 'abcdefghi'[col(s)] + (9 - row(s)), sq = n => at(9 - +n[1], n.charCodeAt(0) - 97), uci = m => name(from(m)) + name(to(m)), parse = u => legal().find(m => uci(m) === u);
   function attackersOf(s, side) {
